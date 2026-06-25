@@ -1,0 +1,1031 @@
+<!-- FILE: 4.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 4 - Transformasi Geometri | Matematika Kelas IX</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #faf5ff;
+        }
+        nav {
+            background: #4a148c;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+        nav ul li a:hover { opacity: 0.8; }
+        .breadcrumb {
+            background: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a {
+            color: #4a148c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { color: #999; margin: 0 8px; }
+        .hero {
+            background: linear-gradient(135deg, #6a1b9a, #4a148c);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .hero .bab-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero .description {
+            max-width: 750px;
+            margin: 0 auto 25px;
+            font-size: 1.05rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .hero-buttons a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hero-buttons .btn-home { background: white; color: #4a148c; }
+        .hero-buttons .btn-quiz { background: #ff6f00; color: white; }
+        .hero-buttons .btn-next { background: #2e7d32; color: white; }
+        .hero-buttons a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .content {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .content-section h2 {
+            color: #4a148c;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #6a1b9a;
+        }
+        .content-section h3 {
+            color: #6a1b9a;
+            font-size: 1.2rem;
+            margin: 25px 0 12px;
+        }
+        .content-section p { margin-bottom: 15px; text-align: justify; }
+        .content-section ul, .content-section ol { margin: 15px 0 15px 30px; }
+        .content-section li { margin-bottom: 10px; }
+        .formula-box {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            border-left: 5px solid #6a1b9a;
+            padding: 20px 25px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+        }
+        .formula-box h4 {
+            color: #4a148c;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .formula-box .formula {
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 10px;
+            color: #4a148c;
+            font-weight: 600;
+        }
+        .example-box {
+            background: #fff8e1;
+            border: 2px solid #ff8f00;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 20px 0;
+        }
+        .example-box h4 {
+            color: #e65100;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .example-box .step {
+            margin: 8px 0;
+            padding: 5px 0 5px 15px;
+            border-left: 3px solid #ff8f00;
+            margin-left: 10px;
+        }
+        .example-box .answer {
+            background: #c8e6c9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 12px;
+            font-weight: 600;
+            color: #1b5e20;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .info-box strong { color: #1b5e20; }
+        .warning-box {
+            background: #fce4ec;
+            border-left: 5px solid #c62828;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .warning-box strong { color: #b71c1c; }
+        .transform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .transform-card {
+            background: #f5f7ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #f3e5f5;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .transform-card:hover {
+            transform: translateY(-3px);
+            border-color: #6a1b9a;
+        }
+        .transform-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .transform-card h4 { color: #4a148c; margin-bottom: 8px; font-size: 1rem; }
+        .transform-card p { font-size: 0.85rem; color: #555; }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #4a148c;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:nth-child(even) { background: #faf5ff; }
+        .exam-points {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff8f00;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 20px 0;
+        }
+        .exam-points h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .exam-points ul { margin-left: 20px; }
+        .exam-points li { margin-bottom: 8px; }
+        .bottom-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .bottom-nav a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s;
+        }
+        .bottom-nav a:hover { transform: translateY(-2px); }
+        .bottom-nav .btn-home { background: #4a148c; color: white; }
+        .bottom-nav .btn-quiz { background: #ff6f00; color: white; }
+        .bottom-nav .btn-next { background: #2e7d32; color: white; }
+        footer {
+            background: #4a148c;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #e1bee7;
+        }
+        .footer-section p { margin-bottom: 8px; opacity: 0.9; font-size: 0.95rem; }
+        .footer-section a {
+            color: #e1bee7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .footer-section a:hover { color: white; text-decoration: underline; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.7rem; }
+            .content-section { padding: 25px 20px; }
+            .content-section h2 { font-size: 1.3rem; }
+            .bottom-nav { flex-direction: column; text-align: center; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Matematika Kelas IX</a></li>
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <strong>Bab 4</strong>
+    </div>
+
+    <section class="hero">
+        <span class="bab-label">BAB 4</span>
+        <h1>Transformasi Geometri</h1>
+        <p class="description">
+            Memahami konsep transformasi geometri pada bidang koordinat Cartesius, meliputi translasi (pergeseran), 
+            refleksi (pencerminan), rotasi (perputaran), dan dilatasi (perkalian), beserta komposisi transformasi 
+            dan penerapannya dalam kehidupan sehari-hari.
+        </p>
+        <div class="hero-buttons">
+            <a href="index.html" class="btn-home">🏠 Beranda</a>
+            <a href="uji-formatif-4.html" class="btn-quiz">📝 Uji Formatif Bab 4</a>
+            <a href="5.html" class="btn-next">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <div class="content">
+        <!-- BAGIAN A -->
+        <div class="content-section">
+            <h2>A. Pengertian Transformasi Geometri</h2>
+            <p>
+                <strong>Transformasi geometri</strong> adalah pemetaan (fungsi) yang memindahkan setiap titik pada bidang 
+                ke titik lain pada bidang yang sama menurut aturan tertentu. Transformasi mengubah posisi, ukuran, 
+                atau orientasi suatu bangun geometri tanpa mengubah sifat-sifat dasarnya (seperti kelurusan garis dan 
+                besar sudut, tergantung jenis transformasinya).
+            </p>
+            <p>
+                Transformasi geometri banyak kita jumpai dalam kehidupan sehari-hari, misalnya: bayangan pada cermin, 
+                gerakan benda, perbesaran foto, pola batik, arsitektur bangunan, animasi komputer, dan desain grafis.
+            </p>
+
+            <div class="formula-box">
+                <h4>Definisi Transformasi:</h4>
+                <p style="text-align:center; font-size:1.05rem; padding:10px 0;">
+                    Transformasi <strong>T</strong> pada bidang adalah fungsi yang memetakan setiap titik P pada bidang 
+                    ke tepat satu titik T(P) pada bidang yang sama.<br>
+                    Jika T(P) = P', maka P' disebut <em>bayangan</em> dari P oleh transformasi T.
+                </p>
+            </div>
+
+            <h3>Jenis-Jenis Transformasi Geometri</h3>
+            <p>Terdapat empat jenis transformasi dasar yang akan dipelajari pada bab ini:</p>
+
+            <div class="transform-grid">
+                <div class="transform-card">
+                    <div class="icon">➡️</div>
+                    <h4>Translasi</h4>
+                    <p>Pergeseran semua titik sejauh vektor tertentu</p>
+                </div>
+                <div class="transform-card">
+                    <div class="icon">🪞</div>
+                    <h4>Refleksi</h4>
+                    <p>Pencerminan terhadap garis atau titik tertentu</p>
+                </div>
+                <div class="transform-card">
+                    <div class="icon">🔄</div>
+                    <h4>Rotasi</h4>
+                    <p>Perputaran terhadap titik pusat dengan sudut tertentu</p>
+                </div>
+                <div class="transform-card">
+                    <div class="icon">🔍</div>
+                    <h4>Dilatasi</h4>
+                    <p>Perkalian ukuran terhadap titik pusat dengan faktor skala</p>
+                </div>
+            </div>
+
+            <h3>Klasifikasi Transformasi</h3>
+            <p>Transformasi dapat dikelompokkan menjadi dua berdasarkan sifatnya:</p>
+            <ul>
+                <li><strong>Transformasi Isometri:</strong> Transformasi yang mempertahankan jarak dan ukuran bangun. 
+                    Contoh: translasi, refleksi, rotasi.</li>
+                <li><strong>Transformasi Non-Isometri:</strong> Transformasi yang tidak mempertahankan ukuran. 
+                    Contoh: dilatasi.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>💡 Catatan Penting:</strong> Translasi, refleksi, dan rotasi disebut juga <em>transformasi kaku</em> 
+                (rigid transformation) karena bentuk dan ukuran bangun tetap sama setelah transformasi. 
+                Hanya posisi atau orientasinya yang berubah.
+            </div>
+        </div>
+
+        <!-- BAGIAN B -->
+        <div class="content-section">
+            <h2>B. Translasi (Pergeseran)</h2>
+            <p>
+                <strong>Translasi</strong> adalah transformasi yang memindahkan setiap titik pada bidang sejauh jarak 
+                tertentu dalam arah yang ditentukan oleh suatu vektor. Translasi tidak mengubah bentuk, ukuran, 
+                maupun orientasi bangun.
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Translasi:</h4>
+                <div class="formula">
+                    T(a, b) : P(x, y) → P'(x + a, y + b)
+                </div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    dengan (a, b) adalah vektor translasi
+                </p>
+            </div>
+
+            <h3>Sifat-Sifat Translasi:</h3>
+            <ul>
+                <li>Setiap titik berpindah sejauh vektor translasi yang sama.</li>
+                <li>Bentuk dan ukuran bangun tetap (isometri).</li>
+                <li>Orientasi bangun tidak berubah.</li>
+                <li>Garis yang ditranslasikan menghasilkan garis yang sejajar dengan garis semula.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Translasi Titik</h4>
+                <p>Tentukan bayangan titik A(3, 5) oleh translasi T(2, −4)!</p>
+                <div class="step"><strong>Diketahui:</strong> A(3, 5) dan T(2, −4), berarti a = 2, b = −4</div>
+                <div class="step"><strong>Rumus:</strong> A'(x + a, y + b) = (3 + 2, 5 + (−4))</div>
+                <div class="step"><strong>Hasil:</strong> A' = (5, 1)</div>
+                <div class="answer">✅ Bayangan titik A(3, 5) oleh T(2, −4) adalah A'(5, 1)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Translasi Bangun Datar</h4>
+                <p>Tentukan bayangan segitiga ABC dengan A(1, 2), B(4, 2), C(2, 5) oleh translasi T(−3, 1)!</p>
+                <div class="step"><strong>A(1, 2) → A'</strong> = (1 + (−3), 2 + 1) = <strong>(−2, 3)</strong></div>
+                <div class="step"><strong>B(4, 2) → B'</strong> = (4 + (−3), 2 + 1) = <strong>(1, 3)</strong></div>
+                <div class="step"><strong>C(2, 5) → C'</strong> = (2 + (−3), 5 + 1) = <strong>(−1, 6)</strong></div>
+                <div class="answer">✅ Bayangan △ABC adalah △A'B'C' dengan A'(−2, 3), B'(1, 3), C'(−1, 6)</div>
+            </div>
+
+            <h3>Komposisi Translasi</h3>
+            <p>
+                Jika suatu titik mengalami dua translasi berturut-turut T₁(a₁, b₁) dan T₂(a₂, b₂), 
+                maka hasilnya sama dengan satu translasi T(a₁ + a₂, b₁ + b₂).
+            </p>
+
+            <div class="formula-box">
+                <h4>Komposisi Dua Translasi:</h4>
+                <div class="formula">T₂ ∘ T₁ = T(a₁ + a₂, b₁ + b₂)</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN C -->
+        <div class="content-section">
+            <h2>C. Refleksi (Pencerminan)</h2>
+            <p>
+                <strong>Refleksi</strong> adalah transformasi yang memindahkan setiap titik pada bidang dengan cara 
+                mencerminkannya terhadap suatu garis (sumbu cermin) atau titik tertentu. Setiap titik pada bangun 
+                akan berjarak sama dari garis cermin dengan bayangannya.
+            </p>
+
+            <h3>Rumus Refleksi terhadap Garis/SumBu Khusus:</h3>
+
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Sumbu Cermin</th>
+                        <th>Bayangan P(x, y)</th>
+                    </tr>
+                    <tr>
+                        <td>Sumbu-x (y = 0)</td>
+                        <td>P'(x, −y)</td>
+                    </tr>
+                    <tr>
+                        <td>Sumbu-y (x = 0)</td>
+                        <td>P'(−x, y)</td>
+                    </tr>
+                    <tr>
+                        <td>Titik asal O(0, 0)</td>
+                        <td>P'(−x, −y)</td>
+                    </tr>
+                    <tr>
+                        <td>Garis y = x</td>
+                        <td>P'(y, x)</td>
+                    </tr>
+                    <tr>
+                        <td>Garis y = −x</td>
+                        <td>P'(−y, −x)</td>
+                    </tr>
+                    <tr>
+                        <td>Garis x = h</td>
+                        <td>P'(2h − x, y)</td>
+                    </tr>
+                    <tr>
+                        <td>Garis y = k</td>
+                        <td>P'(x, 2k − y)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Sifat-Sifat Refleksi:</h3>
+            <ul>
+                <li>Jarak titik ke garis cermin = jarak bayangan ke garis cermin.</li>
+                <li>Bentuk dan ukuran bangun tetap (isometri).</li>
+                <li>Orientasi bangun berubah (seperti gambar di cermin).</li>
+                <li>Refleksi dua kali berturut-turut terhadap sumbu yang sama menghasilkan identitas (kembali ke posisi semula).</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Refleksi terhadap Sumbu-x</h4>
+                <p>Tentukan bayangan titik B(4, −3) oleh refleksi terhadap sumbu-x!</p>
+                <div class="step"><strong>Rumus:</strong> Refleksi terhadap sumbu-x: (x, y) → (x, −y)</div>
+                <div class="step"><strong>Hasil:</strong> B'(4, −(−3)) = <strong>B'(4, 3)</strong></div>
+                <div class="answer">✅ Bayangan B(4, −3) adalah B'(4, 3)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Refleksi terhadap Garis y = x</h4>
+                <p>Tentukan bayangan titik C(2, 7) oleh refleksi terhadap garis y = x!</p>
+                <div class="step"><strong>Rumus:</strong> Refleksi terhadap y = x: (x, y) → (y, x)</div>
+                <div class="step"><strong>Hasil:</strong> C'(7, 2)</div>
+                <div class="answer">✅ Bayangan C(2, 7) adalah C'(7, 2)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 3: Refleksi terhadap Garis x = h</h4>
+                <p>Tentukan bayangan titik D(5, 4) oleh refleksi terhadap garis x = 2!</p>
+                <div class="step"><strong>Rumus:</strong> Refleksi terhadap x = h: (x, y) → (2h − x, y)</div>
+                <div class="step"><strong>Substitusi:</strong> h = 2, x = 5, y = 4</div>
+                <div class="step"><strong>Hasil:</strong> D'(2(2) − 5, 4) = D'(4 − 5, 4) = <strong>D'(−1, 4)</strong></div>
+                <div class="answer">✅ Bayangan D(5, 4) adalah D'(−1, 4)</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN D -->
+        <div class="content-section">
+            <h2>D. Rotasi (Perputaran)</h2>
+            <p>
+                <strong>Rotasi</strong> adalah transformasi yang memindahkan setiap titik pada bidang dengan cara 
+                memutar titik-titik tersebut terhadap suatu titik pusat tertentu dengan sudut putar tertentu. 
+                Arah rotasi bisa searah jarum jam (negatif) atau berlawanan arah jarum jam (positif).
+            </p>
+
+            <div class="formula-box">
+                <h4>Notasi Rotasi:</h4>
+                <div class="formula">R(P, α) : rotasi terhadap pusat P dengan sudut α</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    α positif → berlawanan arah jarum jam<br>
+                    α negatif → searah jarum jam
+                </p>
+            </div>
+
+            <h3>Rumus Rotasi terhadap Titik Asal O(0, 0):</h3>
+            <div class="formula-box">
+                <div class="formula">
+                    R(O, α) : P(x, y) → P'(x', y')<br>
+                    x' = x·cos α − y·sin α<br>
+                    y' = x·sin α + y·cos α
+                </div>
+            </div>
+
+            <h3>Rumus Rotasi untuk Sudut-Sudut Istimewa:</h3>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Sudut α</th>
+                        <th>Bayangan P(x, y)</th>
+                    </tr>
+                    <tr>
+                        <td>90° (berlawanan jarum jam)</td>
+                        <td>P'(−y, x)</td>
+                    </tr>
+                    <tr>
+                        <td>−90° atau 270° (searah jarum jam)</td>
+                        <td>P'(y, −x)</td>
+                    </tr>
+                    <tr>
+                        <td>180°</td>
+                        <td>P'(−x, −y)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Rotasi terhadap Pusat P(a, b):</h3>
+            <p>
+                Untuk rotasi terhadap pusat P(a, b), langkah-langkahnya:
+            </p>
+            <ol>
+                <li>Translasikan titik sehingga pusat rotasi berpindah ke titik asal: (x − a, y − b)</li>
+                <li>Lakukan rotasi terhadap titik asal.</li>
+                <li>Translasikan kembali ke posisi semula: tambah (a, b).</li>
+            </ol>
+
+            <div class="formula-box">
+                <h4>Rumus Rotasi terhadap P(a, b):</h4>
+                <div class="formula">
+                    x' = (x − a)·cos α − (y − b)·sin α + a<br>
+                    y' = (x − a)·sin α + (y − b)·cos α + b
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Rotasi 90° terhadap Titik Asal</h4>
+                <p>Tentukan bayangan titik A(3, 4) oleh rotasi 90° terhadap titik asal O(0, 0)!</p>
+                <div class="step"><strong>Rumus:</strong> Rotasi 90°: (x, y) → (−y, x)</div>
+                <div class="step"><strong>Hasil:</strong> A'(−4, 3)</div>
+                <div class="answer">✅ Bayangan A(3, 4) adalah A'(−4, 3)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Rotasi 180° terhadap Titik Asal</h4>
+                <p>Tentukan bayangan titik B(−2, 5) oleh rotasi 180° terhadap titik asal!</p>
+                <div class="step"><strong>Rumus:</strong> Rotasi 180°: (x, y) → (−x, −y)</div>
+                <div class="step"><strong>Hasil:</strong> B'(−(−2), −5) = <strong>B'(2, −5)</strong></div>
+                <div class="answer">✅ Bayangan B(−2, 5) adalah B'(2, −5)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 3: Rotasi terhadap Pusat P(a, b)</h4>
+                <p>Tentukan bayangan titik C(4, 3) oleh rotasi 90° terhadap pusat P(1, 1)!</p>
+                <div class="step"><strong>Langkah 1:</strong> Translasi ke titik asal: (4 − 1, 3 − 1) = (3, 2)</div>
+                <div class="step"><strong>Langkah 2:</strong> Rotasi 90°: (3, 2) → (−2, 3)</div>
+                <div class="step"><strong>Langkah 3:</strong> Translasi kembali: (−2 + 1, 3 + 1) = <strong>(−1, 4)</strong></div>
+                <div class="answer">✅ Bayangan C(4, 3) oleh R(P(1,1), 90°) adalah C'(−1, 4)</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN E -->
+        <div class="content-section">
+            <h2>E. Dilatasi (Perkalian)</h2>
+            <p>
+                <strong>Dilatasi</strong> adalah transformasi yang mengubah ukuran suatu bangun dengan cara mengalikan 
+                jarak setiap titik dari suatu titik pusat dengan faktor skala tertentu. Dilatasi mengubah ukuran 
+                bangun tetapi tidak mengubah bentuknya.
+            </p>
+
+            <div class="formula-box">
+                <h4>Notasi Dilatasi:</h4>
+                <div class="formula">D(P, k) : dilatasi terhadap pusat P dengan faktor skala k</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    |k| > 1 → bangun diperbesar<br>
+                    |k| < 1 → bangun diperkecil<br>
+                    k > 0 → bayangan searah dengan titik asal terhadap pusat<br>
+                    k < 0 → bayangan berlawanan arah dengan titik asal terhadap pusat
+                </p>
+            </div>
+
+            <h3>Rumus Dilatasi terhadap Titik Asal O(0, 0):</h3>
+            <div class="formula-box">
+                <div class="formula">D(O, k) : P(x, y) → P'(kx, ky)</div>
+            </div>
+
+            <h3>Rumus Dilatasi terhadap Pusat P(a, b):</h3>
+            <div class="formula-box">
+                <div class="formula">
+                    D(P(a,b), k) : P(x, y) → P'(x', y')<br>
+                    x' = k(x − a) + a<br>
+                    y' = k(y − b) + b
+                </div>
+            </div>
+
+            <h3>Sifat-Sifat Dilatasi:</h3>
+            <ul>
+                <li>Bentuk bangun tetap (sebangun), tetapi ukuran berubah.</li>
+                <li>Panjang sisi bayangan = |k| × panjang sisi semula.</li>
+                <li>Luas bayangan = k² × luas bangun semula.</li>
+                <li>Sudut-sudut bangun tetap sama besar.</li>
+                <li>Jika k = 1, bangun tetap (identitas).</li>
+                <li>Jika k = −1, sama dengan rotasi 180° terhadap pusat.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Dilatasi terhadap Titik Asal</h4>
+                <p>Tentukan bayangan titik A(2, 3) oleh dilatasi D(O, 3)!</p>
+                <div class="step"><strong>Rumus:</strong> D(O, k): (x, y) → (kx, ky)</div>
+                <div class="step"><strong>Substitusi:</strong> k = 3, x = 2, y = 3</div>
+                <div class="step"><strong>Hasil:</strong> A'(3×2, 3×3) = <strong>A'(6, 9)</strong></div>
+                <div class="answer">✅ Bayangan A(2, 3) oleh D(O, 3) adalah A'(6, 9) — bangun diperbesar 3 kali</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Dilatasi dengan Faktor Skala Pecahan</h4>
+                <p>Tentukan bayangan titik B(8, −6) oleh dilatasi D(O, 1/2)!</p>
+                <div class="step"><strong>Rumus:</strong> (x, y) → (kx, ky) dengan k = 1/2</div>
+                <div class="step"><strong>Hasil:</strong> B'(1/2 × 8, 1/2 × (−6)) = <strong>B'(4, −3)</strong></div>
+                <div class="answer">✅ Bayangan B(8, −6) oleh D(O, 1/2) adalah B'(4, −3) — bangun diperkecil 1/2 kali</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 3: Luas Bangun setelah Dilatasi</h4>
+                <p>Segitiga ABC memiliki luas 24 cm². Tentukan luas bayangan segitiga tersebut oleh dilatasi D(O, 2)!</p>
+                <div class="step"><strong>Rumus:</strong> Luas bayangan = k² × luas semula</div>
+                <div class="step"><strong>Substitusi:</strong> k = 2, luas = 24 cm²</div>
+                <div class="step"><strong>Hasil:</strong> Luas bayangan = 2² × 24 = 4 × 24 = <strong>96 cm²</strong></div>
+                <div class="answer">✅ Luas bayangan segitiga = 96 cm²</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN F -->
+        <div class="content-section">
+            <h2>F. Komposisi Transformasi</h2>
+            <p>
+                <strong>Komposisi transformasi</strong> adalah penggabungan dua atau lebih transformasi yang dilakukan 
+                secara berurutan pada suatu titik atau bangun. Jika transformasi T₁ dilakukan terlebih dahulu, 
+                kemudian dilanjutkan dengan T₂, maka komposisi transformasi ditulis T₂ ∘ T₁.
+            </p>
+
+            <div class="formula-box">
+                <h4>Notasi Komposisi:</h4>
+                <div class="formula">
+                    (T₂ ∘ T₁)(P) = T₂(T₁(P))<br>
+                    Artinya: T₁ dikerjakan lebih dulu, baru kemudian T₂
+                </div>
+            </div>
+
+            <h3>Beberapa Komposisi Penting:</h3>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Komposisi</th>
+                        <th>Hasil</th>
+                    </tr>
+                    <tr>
+                        <td>2 translasi berturut-turut</td>
+                        <td>Sama dengan 1 translasi (vektor dijumlahkan)</td>
+                    </tr>
+                    <tr>
+                        <td>2 refleksi terhadap sumbu sejajar</td>
+                        <td>Sama dengan translasi (2 × jarak antar sumbu)</td>
+                    </tr>
+                    <tr>
+                        <td>2 refleksi terhadap sumbu berpotongan</td>
+                        <td>Sama dengan rotasi (2 × sudut antar sumbu)</td>
+                    </tr>
+                    <tr>
+                        <td>2 refleksi terhadap sumbu yang sama</td>
+                        <td>Identitas (kembali ke posisi semula)</td>
+                    </tr>
+                    <tr>
+                        <td>2 rotasi dengan pusat sama</td>
+                        <td>Sama dengan 1 rotasi (sudut dijumlahkan)</td>
+                    </tr>
+                    <tr>
+                        <td>2 dilatasi dengan pusat sama</td>
+                        <td>Sama dengan 1 dilatasi (faktor skala dikalikan)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Komposisi Transformasi:</h4>
+                <p>Titik A(2, 3) mengalami translasi T(1, 2) kemudian dilanjutkan refleksi terhadap sumbu-x. Tentukan bayangan akhir!</p>
+                <div class="step"><strong>Langkah 1 — Translasi T(1, 2):</strong></div>
+                <div class="step">A(2, 3) → A'(2 + 1, 3 + 2) = A'(3, 5)</div>
+                <div class="step"><strong>Langkah 2 — Refleksi terhadap sumbu-x:</strong></div>
+                <div class="step">A'(3, 5) → A''(3, −5)</div>
+                <div class="answer">✅ Bayangan akhir titik A(2, 3) adalah A''(3, −5)</div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Tips Mengerjakan Komposisi Transformasi:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Kerjakan transformasi satu per satu secara berurutan dari yang paling kiri (T₁).</li>
+                    <li>Hasil bayangan dari transformasi pertama menjadi titik awal untuk transformasi kedua.</li>
+                    <li>Perhatikan urutan pengerjaan — komposisi transformasi umumnya <em>tidak komutatif</em>.</li>
+                    <li>Untuk transformasi matriks, gunakan perkalian matriks secara berurutan.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN G -->
+        <div class="content-section">
+            <h2>G. Matriks Transformasi</h2>
+            <p>
+                Setiap transformasi linear dapat dinyatakan dalam bentuk <strong>matriks transformasi</strong>. 
+                Penggunaan matriks memudahkan dalam menghitung komposisi transformasi dan menyelesaikan masalah 
+                transformasi yang kompleks.
+            </p>
+
+            <h3>Matriks Beberapa Transformasi Dasar:</h3>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Transformasi</th>
+                        <th>Matriks</th>
+                    </tr>
+                    <tr>
+                        <td>Translasi T(a, b)</td>
+                        <td>Tidak dapat direpresentasikan sebagai matriks 2×2 (menggunakan matriks homogen 3×3)</td>
+                    </tr>
+                    <tr>
+                        <td>Refleksi terhadap sumbu-x</td>
+                        <td>[1, 0; 0, −1]</td>
+                    </tr>
+                    <tr>
+                        <td>Refleksi terhadap sumbu-y</td>
+                        <td>[−1, 0; 0, 1]</td>
+                    </tr>
+                    <tr>
+                        <td>Refleksi terhadap y = x</td>
+                        <td>[0, 1; 1, 0]</td>
+                    </tr>
+                    <tr>
+                        <td>Rotasi sudut α</td>
+                        <td>[cos α, −sin α; sin α, cos α]</td>
+                    </tr>
+                    <tr>
+                        <td>Dilatasi faktor k</td>
+                        <td>[k, 0; 0, k]</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Penggunaan Matriks:</h4>
+                <p>Tentukan bayangan titik P(3, 4) oleh rotasi 90° menggunakan matriks!</p>
+                <div class="step"><strong>Matriks rotasi 90°:</strong> [cos 90°, −sin 90°; sin 90°, cos 90°] = [0, −1; 1, 0]</div>
+                <div class="step"><strong>Perkalian matriks:</strong></div>
+                <div class="step">[0, −1; 1, 0] × [3; 4] = [0×3 + (−1)×4; 1×3 + 0×4] = [−4; 3]</div>
+                <div class="answer">✅ Bayangan P(3, 4) oleh rotasi 90° adalah P'(−4, 3)</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN H -->
+        <div class="content-section">
+            <h2>H. Penerapan Transformasi dalam Kehidupan Sehari-hari</h2>
+            <p>
+                Konsep transformasi geometri banyak diterapkan dalam berbagai bidang kehidupan, antara lain:
+            </p>
+
+            <h3>Bidang Aplikasi:</h3>
+            <ul>
+                <li><strong>Desain Grafis:</strong> Perbesar/perkecil gambar (dilatasi), memutar objek (rotasi), mencerminkan desain (refleksi).</li>
+                <li><strong>Animasi Komputer:</strong> Menggerakkan objek dalam game dan film menggunakan translasi dan rotasi.</li>
+                <li><strong>Arsitektur:</strong> Membuat pola simetris pada bangunan, ornamen, dan dekorasi.</li>
+                <li><strong>Seni dan Batik:</strong> Membuat pola berulang menggunakan kombinasi refleksi, rotasi, dan translasi.</li>
+                <li><strong>Kristalografi:</strong> Mempelajari struktur kristal yang memiliki pola simetri tertentu.</li>
+                <li><strong>Robotika:</strong> Menghitung pergerakan lengan robot menggunakan transformasi koordinat.</li>
+                <li><strong>Peta dan Navigasi:</strong> Mengubah sistem koordinat pada pemetaan.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 1: Desain Batik</h4>
+                <p>
+                    Seorang pengrajin batik membuat pola dasar berbentuk segitiga dengan titik-titik sudut A(0, 0), 
+                    B(4, 0), C(2, 3). Ia ingin membuat pola yang dicerminkan terhadap sumbu-y untuk membentuk motif simetris. 
+                    Tentukan koordinat bayangan segitiga tersebut!
+                </p>
+                <div class="step"><strong>Refleksi terhadap sumbu-y:</strong> (x, y) → (−x, y)</div>
+                <div class="step"><strong>A(0, 0) → A'</strong>(0, 0)</div>
+                <div class="step"><strong>B(4, 0) → B'</strong>(−4, 0)</div>
+                <div class="step"><strong>C(2, 3) → C'</strong>(−2, 3)</div>
+                <div class="answer">✅ Bayangan segitiga ABC adalah △A'B'C' dengan A'(0, 0), B'(−4, 0), C'(−2, 3)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 2: Perbesaran Foto</h4>
+                <p>
+                    Sebuah foto berukuran 10 cm × 15 cm akan diperbesar dengan faktor skala 1,5 untuk dicetak sebagai poster. 
+                    Berapakah ukuran poster setelah diperbesar? Berapakah perbandingan luas poster dengan foto asli?
+                </p>
+                <div class="step"><strong>Ukuran poster:</strong> 10 × 1,5 = 15 cm; 15 × 1,5 = 22,5 cm</div>
+                <div class="step"><strong>Perbandingan luas:</strong> k² = 1,5² = 2,25</div>
+                <div class="answer">✅ Ukuran poster: 15 cm × 22,5 cm; Luas poster 2,25 kali luas foto asli</div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Kesalahan Umum yang Perlu Dihindari:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Tertukar antara rotasi searah dan berlawanan arah jarum jam (tanda positif/negatif sudut).</li>
+                    <li>Lupa bahwa refleksi terhadap garis x = h menggunakan rumus (2h − x, y), bukan sekadar (−x, y).</li>
+                    <li>Kesalahan dalam menghitung komposisi transformasi — urutan pengerjaan sangat penting.</li>
+                    <li>Lupa bahwa luas bayangan dilatasi = k² × luas semula (bukan k × luas).</li>
+                    <li>Kesalahan tanda saat menjumlahkan/mengurangi koordinat negatif.</li>
+                    <li>Tidak memperhatikan pusat transformasi — pusat tidak selalu titik asal O(0, 0).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN I -->
+        <div class="content-section">
+            <h2>I. Latihan Beragam Tingkat Kesulitan</h2>
+            <p>Untuk menguji pemahaman Anda, kerjakan latihan berikut:</p>
+
+            <h3>🟢 Tingkat Dasar</h3>
+            <ol>
+                <li>Tentukan bayangan titik A(2, 5) oleh translasi T(3, −2)!</li>
+                <li>Tentukan bayangan titik B(−3, 4) oleh refleksi terhadap sumbu-x!</li>
+                <li>Tentukan bayangan titik C(5, 2) oleh rotasi 90° terhadap titik asal!</li>
+            </ol>
+
+            <h3>🟡 Tingkat Menengah</h3>
+            <ol start="4">
+                <li>Tentukan bayangan titik D(6, −4) oleh dilatasi D(O, 1/3)!</li>
+                <li>Titik E(1, 2) mengalami translasi T(2, 3) kemudian refleksi terhadap sumbu-y. Tentukan bayangan akhirnya!</li>
+                <li>Tentukan bayangan titik F(3, 4) oleh rotasi 180° terhadap pusat P(1, 1)!</li>
+            </ol>
+
+            <h3>🔴 Tingkat Pengayaan (HOTS)</h3>
+            <ol start="7">
+                <li>Segitiga ABC dengan A(0, 0), B(6, 0), C(3, 4) mengalami dilatasi D(O, 2). Hitung luas bayangan segitiga tersebut!</li>
+                <li>Titik P(4, 3) mengalami rotasi 90° terhadap pusat O, kemudian dilanjutkan refleksi terhadap garis y = x. Tentukan bayangan akhirnya!</li>
+                <li>Jelaskan mengapa dua refleksi berturut-turut terhadap dua garis sejajar menghasilkan translasi! Berikan bukti matematisnya!</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>💡 Kunci Jawaban Singkat:</strong>
+                <ul style="margin-top:10px;">
+                    <li>1. A'(5, 3)</li>
+                    <li>2. B'(−3, −4)</li>
+                    <li>3. C'(−2, 5)</li>
+                    <li>4. D'(2, −4/3)</li>
+                    <li>5. E''(−3, 5)</li>
+                    <li>6. F'(−1, −2)</li>
+                    <li>7. Luas bayangan = 48 satuan luas</li>
+                    <li>8. P''(3, −4)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN J -->
+        <div class="content-section">
+            <div class="exam-points">
+                <h3>🎯 Poin Penting untuk Ujian</h3>
+                <ul>
+                    <li>Pahami <strong>pengertian transformasi geometri</strong> dan jenis-jenisnya.</li>
+                    <li>Kuasai <strong>rumus translasi</strong>: T(a, b): (x, y) → (x + a, y + b).</li>
+                    <li>Hafalkan <strong>7 rumus refleksi</strong> utama (sumbu-x, sumbu-y, titik asal, y=x, y=−x, x=h, y=k).</li>
+                    <li>Kuasai <strong>rumus rotasi</strong> untuk sudut istimewa (90°, 180°, 270°) terhadap titik asal.</li>
+                    <li>Pahami <strong>rumus dilatasi</strong> dan hubungan faktor skala dengan luas bayangan (k²).</li>
+                    <li>Mampu menghitung <strong>komposisi transformasi</strong> dengan urutan yang benar.</li>
+                    <li>Bedakan <strong>transformasi isometri</strong> (translasi, refleksi, rotasi) dan <strong>non-isometri</strong> (dilatasi).</li>
+                    <li>Mampu menyelesaikan <strong>soal cerita</strong> yang melibatkan transformasi.</li>
+                    <li>Perhatikan <strong>pusat transformasi</strong> — tidak selalu di titik asal O(0, 0).</li>
+                    <li>Latihan rutin menggunakan <strong>matriks transformasi</strong> untuk memudahkan perhitungan.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN K -->
+        <div class="content-section">
+            <h2>J. Relevansi Transformasi Geometri dalam Pembelajaran</h2>
+            <p>
+                Penguasaan materi transformasi geometri sangat penting bagi siswa kelas IX karena:
+            </p>
+            <ul>
+                <li><strong>Dasar Geometri Lanjut:</strong> Menjadi fondasi untuk mempelajari geometri analitik, trigonometri, dan aljabar linear.</li>
+                <li><strong>Aplikasi Teknologi:</strong> Digunakan dalam desain grafis, animasi, game development, dan pemrograman komputer.</li>
+                <li><strong>Kemampuan Visual-Spasial:</strong> Melatih kemampuan membayangkan pergerakan dan perubahan bentuk dalam ruang.</li>
+                <li><strong>Penalaran Logis:</strong> Melatih kemampuan berpikir sistematis melalui komposisi transformasi.</li>
+                <li><strong>Kreativitas:</strong> Menginspirasi pembuatan pola, desain, dan karya seni berbasis matematika.</li>
+                <li><strong>Persiapan Ujian:</strong> Materi ini selalu muncul dalam UTS, UAS, maupun ujian seleksi masuk jenjang berikutnya.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>📚 Saran Belajar:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Buat kartu rumus untuk setiap jenis transformasi agar mudah dihafal.</li>
+                    <li>Latihan menggambar bayangan bangun pada kertas berpetak.</li>
+                    <li>Gunakan software geometri (seperti GeoGebra) untuk memvisualisasikan transformasi.</li>
+                    <li>Perbanyak soal komposisi transformasi untuk melatih ketelitian urutan pengerjaan.</li>
+                    <li>Gunakan Uji Formatif Bab 4 untuk mengukur pemahaman Anda.</li>
+                    <li>Diskusikan dengan teman atau guru jika menemui kesulitan.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasi Bawah -->
+    <div class="bottom-nav">
+        <a href="index.html" class="btn-home">🏠 Kembali ke Beranda</a>
+        <a href="uji-formatif-4.html" class="btn-quiz">✍️ Uji Formatif Bab 4</a>
+        <a href="5.html" class="btn-next">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Matematika Kelas IX</h3>
+                <p>Buku ajar untuk siswa MTs/SMP kelas 9 semester I.</p>
+                <p>Sistematis, komunikatif, dan aplikatif.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <p>📧 <a href="mailto:yunihastuti630@gmail.com" style="display:inline;">yunihastuti630@gmail.com</a></p>
+                <p>🏫 MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>Yuni Hastuti, S.Pd</strong> — MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

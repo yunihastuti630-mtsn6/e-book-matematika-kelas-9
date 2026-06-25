@@ -1,0 +1,829 @@
+<!-- FILE: 5.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 5 - Peluang Kejadian | Matematika Kelas IX</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #fff8f0;
+        }
+        nav {
+            background: #bf360c;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+        nav ul li a:hover { opacity: 0.8; }
+        .breadcrumb {
+            background: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a {
+            color: #bf360c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { color: #999; margin: 0 8px; }
+        .hero {
+            background: linear-gradient(135deg, #e65100, #bf360c);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .hero .bab-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero .description {
+            max-width: 750px;
+            margin: 0 auto 25px;
+            font-size: 1.05rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .hero-buttons a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hero-buttons .btn-home { background: white; color: #bf360c; }
+        .hero-buttons .btn-quiz { background: #ff6f00; color: white; }
+        .hero-buttons .btn-next { background: #2e7d32; color: white; }
+        .hero-buttons a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .content {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .content-section h2 {
+            color: #bf360c;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #e65100;
+        }
+        .content-section h3 {
+            color: #e65100;
+            font-size: 1.2rem;
+            margin: 25px 0 12px;
+        }
+        .content-section p { margin-bottom: 15px; text-align: justify; }
+        .content-section ul, .content-section ol { margin: 15px 0 15px 30px; }
+        .content-section li { margin-bottom: 10px; }
+        .formula-box {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid #e65100;
+            padding: 20px 25px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+        }
+        .formula-box h4 {
+            color: #bf360c;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .formula-box .formula {
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 10px;
+            color: #bf360c;
+            font-weight: 600;
+        }
+        .example-box {
+            background: #fff8e1;
+            border: 2px solid #ff8f00;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 20px 0;
+        }
+        .example-box h4 {
+            color: #e65100;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .example-box .step {
+            margin: 8px 0;
+            padding: 5px 0 5px 15px;
+            border-left: 3px solid #ff8f00;
+            margin-left: 10px;
+        }
+        .example-box .answer {
+            background: #c8e6c9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 12px;
+            font-weight: 600;
+            color: #1b5e20;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .info-box strong { color: #1b5e20; }
+        .warning-box {
+            background: #fce4ec;
+            border-left: 5px solid #c62828;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .warning-box strong { color: #b71c1c; }
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .event-card {
+            background: #f5f7ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #fff3e0;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .event-card:hover {
+            transform: translateY(-3px);
+            border-color: #e65100;
+        }
+        .event-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .event-card h4 { color: #bf360c; margin-bottom: 8px; font-size: 1rem; }
+        .event-card p { font-size: 0.85rem; color: #555; }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #bf360c;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:nth-child(even) { background: #fff8f0; }
+        .exam-points {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff8f00;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 20px 0;
+        }
+        .exam-points h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .exam-points ul { margin-left: 20px; }
+        .exam-points li { margin-bottom: 8px; }
+        .bottom-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .bottom-nav a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s;
+        }
+        .bottom-nav a:hover { transform: translateY(-2px); }
+        .bottom-nav .btn-home { background: #bf360c; color: white; }
+        .bottom-nav .btn-quiz { background: #ff6f00; color: white; }
+        .bottom-nav .btn-next { background: #2e7d32; color: white; }
+        footer {
+            background: #bf360c;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffe0b2;
+        }
+        .footer-section p { margin-bottom: 8px; opacity: 0.9; font-size: 0.95rem; }
+        .footer-section a {
+            color: #ffe0b2;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .footer-section a:hover { color: white; text-decoration: underline; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.7rem; }
+            .content-section { padding: 25px 20px; }
+            .content-section h2 { font-size: 1.3rem; }
+            .bottom-nav { flex-direction: column; text-align: center; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Matematika Kelas IX</a></li>
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <strong>Bab 5</strong>
+    </div>
+
+    <section class="hero">
+        <span class="bab-label">BAB 5</span>
+        <h1>Peluang Kejadian</h1>
+        <p class="description">
+            Memahami konsep peluang kejadian, ruang sampel, titik sampel, peluang empirik dan teoritik, 
+            aturan penjumlahan dan perkalian peluang, peluang komplemen, serta penerapannya 
+            dalam kehidupan sehari-hari seperti permainan, undian, dan pengambilan keputusan.
+        </p>
+        <div class="hero-buttons">
+            <a href="index.html" class="btn-home">🏠 Beranda</a>
+            <a href="uji-formatif-5.html" class="btn-quiz">📝 Uji Formatif Bab 5</a>
+            <a href="6.html" class="btn-next">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <div class="content">
+        <!-- BAGIAN A -->
+        <div class="content-section">
+            <h2>A. Pengertian Peluang dan Ruang Sampel</h2>
+            <p>
+                <strong>Peluang (probabilitas)</strong> adalah ukuran numerik yang menyatakan seberapa besar kemungkinan 
+                suatu kejadian akan terjadi dalam suatu percobaan acak. Nilai peluang selalu berada di antara 0 dan 1, 
+                di mana 0 berarti kejadian tidak mungkin terjadi dan 1 berarti kejadian pasti terjadi.
+            </p>
+            <p>
+                Konsep peluang banyak kita jumpai dalam kehidupan sehari-hari, misalnya: ramalan cuaca (peluang hujan), 
+                permainan dadu dan kartu, undian berhadiah, keputusan investasi, dan prediksi hasil pertandingan olahraga.
+            </p>
+
+            <h3>1. Percobaan, Ruang Sampel, dan Titik Sampel</h3>
+            <p>Sebelum memahami peluang, kita perlu mengenal beberapa istilah penting:</p>
+            <ul>
+                <li><strong>Percobaan (Eksperimen):</strong> Kegiatan yang dapat diamati atau diukur hasilnya, dan hasilnya belum dapat dipastikan sebelumnya. Contoh: melempar dadu, mengocok kartu, melempar koin.</li>
+                <li><strong>Ruang Sampel (S):</strong> Himpunan semua hasil yang mungkin terjadi dari suatu percobaan.</li>
+                <li><strong>Titik Sampel (Sample Point):</strong> Setiap anggota dari ruang sampel.</li>
+                <li><strong>Kejadian (Event):</strong> Himpunan bagian dari ruang sampel yang memenuhi kondisi tertentu.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh Ruang Sampel Berbagai Percobaan:</h4>
+                <div class="step"><strong>Pelemparan 1 koin:</strong> S = {A, G}, n(S) = 2</div>
+                <div class="step"><strong>Pelemparan 1 dadu:</strong> S = {1, 2, 3, 4, 5, 6}, n(S) = 6</div>
+                <div class="step"><strong>Pelemparan 2 koin:</strong> S = {AA, AG, GA, GG}, n(S) = 4</div>
+                <div class="step"><strong>Pelemparan 2 dadu:</strong> S = {(1,1), (1,2), ..., (6,6)}, n(S) = 36</div>
+                <div class="step"><strong>Pengambilan 1 kartu dari 1 deck:</strong> n(S) = 52</div>
+                <div class="answer">✅ n(S) menyatakan banyak anggota ruang sampel</div>
+            </div>
+
+            <h3>2. Nilai Peluang</h3>
+            <div class="formula-box">
+                <h4>Batasan Nilai Peluang:</h4>
+                <div class="formula">0 ≤ P(A) ≤ 1</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    P(A) = 0 → Kejadian A <em>tidak mungkin</em> terjadi<br>
+                    P(A) = 1 → Kejadian A <em>pasti</em> terjadi<br>
+                    0 < P(A) < 1 → Kejadian A <em>mungkin</em> terjadi
+                </p>
+            </div>
+        </div>
+
+        <!-- BAGIAN B -->
+        <div class="content-section">
+            <h2>B. Peluang Teoritik (Klasik)</h2>
+            <p>
+                <strong>Peluang teoritik</strong> (peluang klasik) adalah peluang suatu kejadian yang dihitung berdasarkan 
+                asumsi bahwa setiap titik sampel memiliki kesempatan yang sama untuk muncul. Peluang teoritik 
+                ditentukan sebelum percobaan dilakukan.
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Peluang Teoritik:</h4>
+                <div class="formula">P(A) = n(A) / n(S)</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    dengan:<br>
+                    P(A) = peluang kejadian A<br>
+                    n(A) = banyak anggota kejadian A<br>
+                    n(S) = banyak anggota ruang sampel
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Pelemparan Dadu</h4>
+                <p>Sebuah dadu dilempar satu kali. Tentukan peluang munculnya mata dadu genap!</p>
+                <div class="step"><strong>Ruang sampel:</strong> S = {1, 2, 3, 4, 5, 6}, n(S) = 6</div>
+                <div class="step"><strong>Kejadian A (mata dadu genap):</strong> A = {2, 4, 6}, n(A) = 3</div>
+                <div class="step"><strong>Peluang:</strong> P(A) = n(A)/n(S) = 3/6 = <strong>1/2</strong></div>
+                <div class="answer">✅ Peluang muncul mata dadu genap = 1/2</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Pelemparan 2 Koin</h4>
+                <p>Dua koin dilempar bersamaan. Tentukan peluang munculnya tepat satu angka dan satu gambar!</p>
+                <div class="step"><strong>Ruang sampel:</strong> S = {AA, AG, GA, GG}, n(S) = 4</div>
+                <div class="step"><strong>Kejadian A (tepat 1 angka, 1 gambar):</strong> A = {AG, GA}, n(A) = 2</div>
+                <div class="step"><strong>Peluang:</strong> P(A) = 2/4 = <strong>1/2</strong></div>
+                <div class="answer">✅ Peluang muncul tepat 1 angka dan 1 gambar = 1/2</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 3: Pengambilan Kartu</h4>
+                <p>Sebuah kartu diambil secara acak dari satu set kartu bridge (52 kartu). Tentukan peluang terambilnya kartu As!</p>
+                <div class="step"><strong>Ruang sampel:</strong> n(S) = 52</div>
+                <div class="step"><strong>Kejadian A (terambil kartu As):</strong> n(A) = 4 (As hati, As wajik, As keriting, As sekop)</div>
+                <div class="step"><strong>Peluang:</strong> P(A) = 4/52 = <strong>1/13</strong></div>
+                <div class="answer">✅ Peluang terambil kartu As = 1/13</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN C -->
+        <div class="content-section">
+            <h2>C. Peluang Empirik (Relatif)</h2>
+            <p>
+                <strong>Peluang empirik</strong> (peluang relatif) adalah peluang suatu kejadian yang ditentukan berdasarkan 
+                hasil percobaan yang benar-benar dilakukan. Peluang empirik dihitung dari frekuensi relatif kejadian tersebut.
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Peluang Empirik:</h4>
+                <div class="formula">P(A) = f(A) / n</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    dengan:<br>
+                    f(A) = frekuensi muncul kejadian A<br>
+                    n = banyak percobaan yang dilakukan
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh: Peluang Empirik Pelemparan Koin</h4>
+                <p>Sebuah koin dilempar 100 kali dan muncul angka sebanyak 54 kali. Tentukan peluang empirik munculnya angka!</p>
+                <div class="step"><strong>Diketahui:</strong> f(A) = 54, n = 100</div>
+                <div class="step"><strong>Peluang empirik:</strong> P(A) = 54/100 = <strong>0,54</strong></div>
+                <div class="answer">✅ Peluang empirik muncul angka = 0,54</div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Perbedaan Peluang Teoritik dan Empirik:</strong>
+                <ul style="margin-top:10px;">
+                    <li><strong>Peluang Teoritik:</strong> Dihitung berdasarkan asumsi (sebelum percobaan), nilainya tetap.</li>
+                    <li><strong>Peluang Empirik:</strong> Dihitung dari hasil percobaan nyata, dapat berubah tergantung jumlah percobaan.</li>
+                    <li>Semakin banyak percobaan dilakukan, peluang empirik akan semakin mendekati peluang teoritik (Hukum Bilangan Besar).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN D -->
+        <div class="content-section">
+            <h2>D. Aturan Penjumlahan Peluang</h2>
+            <p>
+                Aturan penjumlahan peluang digunakan untuk menghitung peluang gabungan dari dua kejadian atau lebih. 
+                Terdapat dua kasus penting: kejadian saling lepas dan kejadian tidak saling lepas.
+            </p>
+
+            <h3>1. Kejadian Saling Lepas (Mutually Exclusive)</h3>
+            <p>
+                Dua kejadian A dan B dikatakan <strong>saling lepas</strong> jika kedua kejadian tersebut tidak dapat 
+                terjadi secara bersamaan (A ∩ B = ∅).
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Penjumlahan — Saling Lepas:</h4>
+                <div class="formula">P(A ∪ B) = P(A) + P(B)</div>
+            </div>
+
+            <h3>2. Kejadian Tidak Saling Lepas</h3>
+            <p>
+                Dua kejadian A dan B dikatakan <strong>tidak saling lepas</strong> jika kedua kejadian tersebut dapat 
+                terjadi secara bersamaan (A ∩ B ≠ ∅).
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Penjumlahan — Tidak Saling Lepas:</h4>
+                <div class="formula">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Kejadian Saling Lepas</h4>
+                <p>Sebuah dadu dilempar satu kali. Tentukan peluang muncul mata dadu 2 atau 5!</p>
+                <div class="step"><strong>Kejadian A (mata dadu 2):</strong> P(A) = 1/6</div>
+                <div class="step"><strong>Kejadian B (mata dadu 5):</strong> P(B) = 1/6</div>
+                <div class="step"><strong>Saling lepas?</strong> Ya, karena tidak mungkin muncul 2 dan 5 bersamaan.</div>
+                <div class="step"><strong>P(A ∪ B)</strong> = 1/6 + 1/6 = <strong>2/6 = 1/3</strong></div>
+                <div class="answer">✅ Peluang muncul mata dadu 2 atau 5 = 1/3</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Kejadian Tidak Saling Lepas</h4>
+                <p>Sebuah kartu diambil dari 1 deck (52 kartu). Tentukan peluang terambilnya kartu As atau kartu hati!</p>
+                <div class="step"><strong>Kejadian A (kartu As):</strong> P(A) = 4/52</div>
+                <div class="step"><strong>Kejadian B (kartu hati):</strong> P(B) = 13/52</div>
+                <div class="step"><strong>Irisan A ∩ B (As hati):</strong> P(A ∩ B) = 1/52</div>
+                <div class="step"><strong>P(A ∪ B)</strong> = 4/52 + 13/52 − 1/52 = 16/52 = <strong>4/13</strong></div>
+                <div class="answer">✅ Peluang terambil kartu As atau hati = 4/13</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN E -->
+        <div class="content-section">
+            <h2>E. Aturan Perkalian Peluang</h2>
+            <p>
+                Aturan perkalian peluang digunakan untuk menghitung peluang terjadinya dua kejadian atau lebih secara bersamaan. 
+                Terdapat dua kasus: kejadian saling bebas dan kejadian tidak saling bebas (bersyarat).
+            </p>
+
+            <h3>1. Kejadian Saling Bebas (Independent)</h3>
+            <p>
+                Dua kejadian A dan B dikatakan <strong>saling bebas</strong> jika terjadinya kejadian A tidak memengaruhi 
+                peluang terjadinya kejadian B, dan sebaliknya.
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Perkalian — Saling Bebas:</h4>
+                <div class="formula">P(A ∩ B) = P(A) × P(B)</div>
+            </div>
+
+            <h3>2. Kejadian Bersyarat (Dependent)</h3>
+            <p>
+                Dua kejadian A dan B dikatakan <strong>tidak saling bebas</strong> (bersyarat) jika terjadinya kejadian A 
+                memengaruhi peluang terjadinya kejadian B.
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Perkalian — Bersyarat:</h4>
+                <div class="formula">P(A ∩ B) = P(A) × P(B|A)</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    dengan P(B|A) = peluang B terjadi dengan syarat A telah terjadi
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Kejadian Saling Bebas</h4>
+                <p>Dua dadu dilempar bersamaan. Tentukan peluang muncul mata dadu 6 pada dadu pertama DAN mata dadu ganjil pada dadu kedua!</p>
+                <div class="step"><strong>Kejadian A (dadu 1 = 6):</strong> P(A) = 1/6</div>
+                <div class="step"><strong>Kejadian B (dadu 2 ganjil):</strong> P(B) = 3/6 = 1/2</div>
+                <div class="step"><strong>Saling bebas?</strong> Ya, karena hasil dadu 1 tidak memengaruhi hasil dadu 2.</div>
+                <div class="step"><strong>P(A ∩ B)</strong> = 1/6 × 1/2 = <strong>1/12</strong></div>
+                <div class="answer">✅ Peluang muncul 6 pada dadu 1 dan ganjil pada dadu 2 = 1/12</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Kejadian Bersyarat</h4>
+                <p>Dalam sebuah kotak terdapat 5 bola merah dan 3 bola putih. Dua bola diambil satu per satu tanpa pengembalian. Tentukan peluang terambilnya bola merah pada pengambilan pertama DAN bola merah pada pengambilan kedua!</p>
+                <div class="step"><strong>Pengambilan 1:</strong> P(M₁) = 5/8</div>
+                <div class="step"><strong>Pengambilan 2 (tanpa pengembalian):</strong> sisa 4 merah dari 7 bola → P(M₂|M₁) = 4/7</div>
+                <div class="step"><strong>P(M₁ ∩ M₂)</strong> = 5/8 × 4/7 = 20/56 = <strong>5/14</strong></div>
+                <div class="answer">✅ Peluang kedua bola merah = 5/14</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN F -->
+        <div class="content-section">
+            <h2>F. Peluang Komplemen</h2>
+            <p>
+                <strong>Komplemen</strong> dari kejadian A (ditulis Aᶜ atau A') adalah kejadian bahwa A tidak terjadi. 
+                Komplemen sering digunakan untuk menyederhanakan perhitungan peluang, terutama ketika menghitung peluang 
+                langsung lebih rumit.
+            </p>
+
+            <div class="formula-box">
+                <h4>Rumus Peluang Komplemen:</h4>
+                <div class="formula">P(Aᶜ) = 1 − P(A)</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    atau dapat ditulis: P(A) + P(Aᶜ) = 1
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 1: Peluang Komplemen Sederhana</h4>
+                <p>Peluang hari ini hujan adalah 0,3. Tentukan peluang hari ini tidak hujan!</p>
+                <div class="step"><strong>Diketahui:</strong> P(hujan) = 0,3</div>
+                <div class="step"><strong>P(tidak hujan)</strong> = 1 − 0,3 = <strong>0,7</strong></div>
+                <div class="answer">✅ Peluang hari ini tidak hujan = 0,7</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh 2: Menggunakan Komplemen untuk Penyederhanaan</h4>
+                <p>Tiga koin dilempar bersamaan. Tentukan peluang muncul <em>minimal satu angka</em>!</p>
+                <div class="step"><strong>Komplemen:</strong> "tidak muncul angka sama sekali" = "semua gambar"</div>
+                <div class="step"><strong>P(semua gambar)</strong> = 1/8 (hanya {GGG})</div>
+                <div class="step"><strong>P(minimal 1 angka)</strong> = 1 − 1/8 = <strong>7/8</strong></div>
+                <div class="answer">✅ Peluang muncul minimal satu angka = 7/8</div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Tips Menggunakan Komplemen:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Gunakan komplemen ketika kejadian yang ditanyakan mengandung kata: "minimal", "paling sedikit", "setidaknya", "tidak semua".</li>
+                    <li>Hitung peluang komplemennya terlebih dahulu, kemudian gunakan P(A) = 1 − P(Aᶜ).</li>
+                    <li>Cara ini seringkali lebih cepat daripada menghitung langsung.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN G -->
+        <div class="content-section">
+            <h2>G. Penerapan Peluang dalam Kehidupan Sehari-hari</h2>
+            <p>
+                Konsep peluang banyak diterapkan dalam berbagai bidang kehidupan, antara lain:
+            </p>
+
+            <h3>Bidang Aplikasi:</h3>
+            <ul>
+                <li><strong>Asuransi:</strong> Menghitung premi berdasarkan peluang risiko kecelakaan, sakit, atau kematian.</li>
+                <li><strong>Perbankan & Investasi:</strong> Menilai peluang keberhasilan investasi dan risiko kerugian.</li>
+                <li><strong>Cuaca & Klimatologi:</strong> Memprediksi peluang hujan, badai, atau cuaca ekstrem.</li>
+                <li><strong>Kedokteran:</strong> Menilai efektivitas obat dan peluang kesembuhan pasien.</li>
+                <li><strong>Permainan & Judi:</strong> Menghitung peluang menang dalam permainan dadu, kartu, atau lotere.</li>
+                <li><strong>Industri:</strong> Menghitung peluang produk cacat dalam proses produksi (quality control).</li>
+                <li><strong>Penelitian Ilmiah:</strong> Uji hipotesis dan analisis statistik.</li>
+                <li><strong>Kecerdasan Buatan:</strong> Algoritma machine learning berbasis probabilitas (Naive Bayes, dll).</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 1: Undian Berhadiah</h4>
+                <p>
+                    Dalam sebuah undian, terdapat 200 kupon yang dijual. Seorang pembeli membeli 5 kupon. 
+                    Jika hanya ada 1 kupon yang menang hadiah utama, berapakah peluang pembeli tersebut memenangkan hadiah utama?
+                </p>
+                <div class="step"><strong>n(S)</strong> = 200 (total kupon)</div>
+                <div class="step"><strong>n(A)</strong> = 5 (kupon yang dibeli)</div>
+                <div class="step"><strong>P(A)</strong> = 5/200 = <strong>1/40 = 0,025</strong></div>
+                <div class="answer">✅ Peluang memenangkan hadiah utama = 1/40 atau 2,5%</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 2: Pengambilan Bola</h4>
+                <p>
+                    Dalam sebuah kantong terdapat 6 bola merah, 4 bola biru, dan 5 bola hijau. 
+                    Jika satu bola diambil secara acak, tentukan peluang terambilnya bola bukan merah!
+                </p>
+                <div class="step"><strong>Total bola:</strong> 6 + 4 + 5 = 15</div>
+                <div class="step"><strong>Bola bukan merah:</strong> 4 + 5 = 9</div>
+                <div class="step"><strong>P(bukan merah)</strong> = 9/15 = <strong>3/5</strong></div>
+                <div class="step"><strong>Alternatif (komplemen):</strong> P(bukan merah) = 1 − P(merah) = 1 − 6/15 = 9/15 = 3/5</div>
+                <div class="answer">✅ Peluang terambil bola bukan merah = 3/5</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 3: Kombinasi Aturan</h4>
+                <p>
+                    Dari 10 siswa (6 laki-laki dan 4 perempuan), akan dipilih 1 ketua dan 1 wakil ketua. 
+                    Berapakah peluang terpilihnya ketua laki-laki dan wakil ketua perempuan?
+                </p>
+                <div class="step"><strong>P(ketua L):</strong> 6/10 = 3/5</div>
+                <div class="step"><strong>P(wakil P | ketua L):</strong> 4/9 (karena 1 L sudah terpilih sebagai ketua)</div>
+                <div class="step"><strong>P(ketua L ∩ wakil P)</strong> = 3/5 × 4/9 = 12/45 = <strong>4/15</strong></div>
+                <div class="answer">✅ Peluang ketua L dan wakil P = 4/15</div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Kesalahan Umum yang Perlu Dihindari:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Tidak menentukan ruang sampel dengan lengkap dan benar.</li>
+                    <li>Kesalahan membedakan kejadian saling lepas dan tidak saling lepas.</li>
+                    <li>Kesalahan membedakan kejadian saling bebas dan bersyarat.</li>
+                    <li>Lupa mengurangi P(A ∩ B) pada penjumlahan kejadian tidak saling lepas.</li>
+                    <li>Kesalahan dalam menghitung n(S) pada pelemparan 2 dadu atau lebih (sering menganggap n(S) = 12, padahal 36).</li>
+                    <li>Lupa menyederhanakan pecahan pada hasil akhir.</li>
+                    <li>Kesalahan aritmatika dasar saat mengalikan atau menjumlahkan pecahan.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN H -->
+        <div class="content-section">
+            <h2>H. Latihan Beragam Tingkat Kesulitan</h2>
+            <p>Untuk menguji pemahaman Anda, kerjakan latihan berikut:</p>
+
+            <h3>🟢 Tingkat Dasar</h3>
+            <ol>
+                <li>Sebuah dadu dilempar satu kali. Tentukan peluang muncul mata dadu lebih dari 4!</li>
+                <li>Dua koin dilempar bersamaan. Tentukan peluang muncul dua gambar!</li>
+                <li>Dari 1 deck kartu (52 kartu), tentukan peluang terambilnya kartu bernomor genap (2, 4, 6, 8, 10)!</li>
+            </ol>
+
+            <h3>🟡 Tingkat Menengah</h3>
+            <ol start="4">
+                <li>Dua dadu dilempar bersamaan. Tentukan peluang muncul jumlah mata dadu = 7!</li>
+                <li>Dalam sebuah kotak terdapat 8 bola merah dan 7 bola putih. Tiga bola diambil satu per satu tanpa pengembalian. Tentukan peluang ketiganya merah!</li>
+                <li>Peluang seorang siswa lulus ujian matematika adalah 0,8 dan lulus ujian fisika adalah 0,7. Jika kedua kejadian saling bebas, tentukan peluang siswa tersebut lulus kedua ujian!</li>
+            </ol>
+
+            <h3>🔴 Tingkat Pengayaan (HOTS)</h3>
+            <ol start="7">
+                <li>Empat koin dilempar bersamaan. Tentukan peluang muncul <em>paling sedikit</em> satu angka!</li>
+                <li>Dari huruf-huruf kata "MATEMATIKA", diambil satu huruf secara acak. Tentukan peluang terambilnya huruf vokal!</li>
+                <li>Dalam sebuah kelas terdapat 30 siswa. 18 siswa menyukai matematika, 15 siswa menyukai fisika, dan 8 siswa menyukai keduanya. Jika satu siswa dipilih secara acak, tentukan peluang siswa tersebut menyukai matematika atau fisika!</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>💡 Kunci Jawaban Singkat:</strong>
+                <ul style="margin-top:10px;">
+                    <li>1. P = 2/6 = 1/3</li>
+                    <li>2. P = 1/4</li>
+                    <li>3. P = 20/52 = 5/13</li>
+                    <li>4. P = 6/36 = 1/6</li>
+                    <li>5. P = (8/15) × (7/14) × (6/13) = 336/2730 = 8/65</li>
+                    <li>6. P = 0,8 × 0,7 = 0,56</li>
+                    <li>7. P = 1 − 1/16 = 15/16</li>
+                    <li>8. P = 4/10 = 2/5 (vokal: A, E, I, A = 4 dari 10 huruf)</li>
+                    <li>9. P = 18/30 + 15/30 − 8/30 = 25/30 = 5/6</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN I -->
+        <div class="content-section">
+            <div class="exam-points">
+                <h3>🎯 Poin Penting untuk Ujian</h3>
+                <ul>
+                    <li>Pahami perbedaan antara <strong>percobaan, ruang sampel, titik sampel, dan kejadian</strong>.</li>
+                    <li>Kuasai <strong>rumus peluang teoritik</strong>: P(A) = n(A)/n(S).</li>
+                    <li>Kuasai <strong>rumus peluang empirik</strong>: P(A) = f(A)/n.</li>
+                    <li>Bedakan <strong>kejadian saling lepas</strong> dan <strong>tidak saling lepas</strong> dalam aturan penjumlahan.</li>
+                    <li>Bedakan <strong>kejadian saling bebas</strong> dan <strong>bersyarat</strong> dalam aturan perkalian.</li>
+                    <li>Kuasai <strong>rumus komplemen</strong>: P(Aᶜ) = 1 − P(A).</li>
+                    <li>Ingat batasan nilai peluang: <strong>0 ≤ P(A) ≤ 1</strong>.</li>
+                    <li>Perhatikan dengan teliti: <strong>dengan pengembalian</strong> vs <strong>tanpa pengembalian</strong>.</li>
+                    <li>Gunakan <strong>komplemen</strong> untuk soal dengan kata "minimal" atau "paling sedikit".</li>
+                    <li>Latihan rutin menyelesaikan <strong>soal cerita</strong> yang melibatkan peluang.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN J -->
+        <div class="content-section">
+            <h2>I. Relevansi Peluang dalam Pembelajaran</h2>
+            <p>
+                Penguasaan materi peluang kejadian sangat penting bagi siswa kelas IX karena:
+            </p>
+            <ul>
+                <li><strong>Dasar Statistika Lanjut:</strong> Menjadi fondasi untuk mempelajari statistika inferensial dan distribusi probabilitas.</li>
+                <li><strong>Kemampuan Pengambilan Keputusan:</strong> Melatih siswa membuat keputusan berdasarkan analisis risiko dan peluang.</li>
+                <li><strong>Aplikasi Praktis:</strong> Banyak digunakan dalam asuransi, investasi, kedokteran, dan teknologi.</li>
+                <li><strong>Berpikir Probabilistik:</strong> Melatih kemampuan berpikir dalam kondisi ketidakpastian.</li>
+                <li><strong>Persiapan Ujian:</strong> Materi ini selalu muncul dalam UTS, UAS, maupun ujian seleksi masuk jenjang berikutnya.</li>
+                <li><strong>Literasi Data:</strong> Mendukung kemampuan membaca dan menafsirkan informasi berbasis data di era digital.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>📚 Saran Belajar:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Buat kartu rumus untuk setiap aturan peluang (penjumlahan, perkalian, komplemen).</li>
+                    <li>Latihan menentukan ruang sampel dengan teliti untuk berbagai percobaan.</li>
+                    <li>Perbanyak soal cerita untuk melatih penerapan konsep dalam konteks nyata.</li>
+                    <li>Bedakan dengan jelas: saling lepas vs tidak saling lepas, saling bebas vs bersyarat.</li>
+                    <li>Gunakan Uji Formatif Bab 5 untuk mengukur pemahaman Anda.</li>
+                    <li>Diskusikan dengan teman atau guru jika menemui kesulitan.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasi Bawah -->
+    <div class="bottom-nav">
+        <a href="index.html" class="btn-home">🏠 Kembali ke Beranda</a>
+        <a href="uji-formatif-5.html" class="btn-quiz">✍️ Uji Formatif Bab 5</a>
+        <a href="6.html" class="btn-next">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Matematika Kelas IX</h3>
+                <p>Buku ajar untuk siswa MTs/SMP kelas 9 semester I.</p>
+                <p>Sistematis, komunikatif, dan aplikatif.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <p>📧 <a href="mailto:yunihastuti630@gmail.com" style="display:inline;">yunihastuti630@gmail.com</a></p>
+                <p>🏫 MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>Yuni Hastuti, S.Pd</strong> — MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

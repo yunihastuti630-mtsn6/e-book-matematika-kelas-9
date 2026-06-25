@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika Kelas IX Semester I | Yuni Hastuti, S.Pd</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #01579b 100%);
+            min-height: 100vh;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #1a237e;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        nav ul li a:hover { color: #0d47a1; }
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero .subtitle { font-size: 1.3rem; opacity: 0.9; margin-bottom: 10px; }
+        .hero .description {
+            max-width: 700px;
+            margin: 20px auto;
+            font-size: 1.05rem;
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+        .hero .edition {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        .hero .author-info { margin-top: 25px; font-size: 1.1rem; }
+        .hero .author-info strong { font-size: 1.3rem; }
+        .hero .btn-primary {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 35px;
+            background: white;
+            color: #1a237e;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hero .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .section {
+            background: white;
+            max-width: 1000px;
+            margin: 40px auto;
+            border-radius: 15px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .section h2 {
+            color: #1a237e;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #1a237e, #0d47a1);
+            border-radius: 2px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 10px;
+            background: #f5f7ff;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .feature-card h3 { color: #1a237e; margin-bottom: 8px; font-size: 1rem; }
+        .feature-card p { font-size: 0.9rem; color: #555; }
+        .structure-list {
+            margin-top: 20px;
+            padding: 20px 30px;
+            background: #f5f7ff;
+            border-radius: 10px;
+            border-left: 5px solid #1a237e;
+        }
+        .structure-list p { margin: 10px 0; font-size: 1.05rem; }
+        .structure-list strong { color: #1a237e; }
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .chapter-card {
+            display: block;
+            text-decoration: none;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .chapter-card:nth-child(1) { background: linear-gradient(135deg, #1565c0, #0d47a1); }
+        .chapter-card:nth-child(2) { background: linear-gradient(135deg, #00838f, #006064); }
+        .chapter-card:nth-child(3) { background: linear-gradient(135deg, #6a1b9a, #4a148c); }
+        .chapter-card:nth-child(4) { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+        .chapter-card:nth-child(5) { background: linear-gradient(135deg, #e65100, #bf360c); }
+        .chapter-card:nth-child(6) { background: linear-gradient(135deg, #c62828, #b71c1c); }
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+        .chapter-card .chapter-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+        }
+        .chapter-card .chapter-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        .chapter-card .chapter-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .author-section { text-align: center; }
+        .author-section .author-name {
+            font-size: 1.5rem;
+            color: #1a237e;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .author-section .author-role {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        .author-section .author-bio {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            line-height: 1.8;
+            color: #444;
+        }
+        .author-section blockquote {
+            font-style: italic;
+            color: #1a237e;
+            border-left: 4px solid #1a237e;
+            padding: 15px 20px;
+            margin: 20px auto;
+            max-width: 550px;
+            background: #f5f7ff;
+            border-radius: 0 10px 10px 0;
+            text-align: left;
+        }
+        .contact-info { text-align: center; margin-top: 20px; }
+        .contact-info p { margin: 10px 0; font-size: 1.05rem; }
+        .contact-info a {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-info a:hover { text-decoration: underline; }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        footer strong { color: white; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .section { margin: 20px 15px; padding: 30px 20px; }
+            .section h2 { font-size: 1.6rem; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.85rem; }
+            .chapter-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Buku</a></li>
+            <li><a href="#bab">Daftar Bab</a></li>
+            <li><a href="#penulis">Penulis</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="beranda">
+        <h1>Matematika Kelas IX Semester I</h1>
+        <p class="subtitle">Buku Ajar Matematika untuk Siswa MTs/SMP Kelas 9</p>
+        <p class="description">
+            Buku ajar matematika yang disusun secara sistematis dan komunikatif untuk membantu siswa kelas IX 
+            memahami konsep-konsep matematika penting melalui penjelasan materi yang jelas, contoh soal bertahap, 
+            serta latihan yang bervariasi. Dilengkapi dengan evaluasi tengah dan akhir semester.
+        </p>
+        <span class="edition">📘 Edisi 2026</span>
+        <div class="author-info">
+            <p><strong>Yuni Hastuti, S.Pd</strong></p>
+            <p>MTsN 6 Agam</p>
+        </div>
+        <a href="#bab" class="btn-primary">Lihat Daftar Bab</a>
+    </section>
+
+    <section class="section" id="tentang">
+        <h2>Tentang Buku</h2>
+        <p style="text-align:center; max-width:700px; margin:0 auto 25px; color:#444; line-height:1.8;">
+            Buku ini disusun sebagai pendamping belajar siswa kelas IX semester ganjil. 
+            Materi disajikan dengan bahasa yang mudah dipahami, dilengkapi ilustrasi, contoh penyelesaian soal, 
+            dan latihan yang mengasah kemampuan berpikir logis dan pemecahan masalah.
+        </p>
+        <div class="features">
+            <div class="feature-card">
+                <div class="icon">📐</div>
+                <h3>5 Bab Materi</h3>
+                <p>Materi lengkap sesuai kurikulum</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📝</div>
+                <h3>Contoh Soal</h3>
+                <p>Pembahasan langkah demi langkah</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h3>Latihan Beragam</h3>
+                <p>Latihan dari dasar hingga pengayaan</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">✅</div>
+                <h3>UTS & UAS</h3>
+                <p>Evaluasi tengah dan akhir semester</p>
+            </div>
+        </div>
+
+        <div class="structure-list" style="margin-top:35px;">
+            <h3 style="color:#1a237e; margin-bottom:15px; text-align:center;">Struktur Pembahasan</h3>
+            <p><strong>Bab I – II:</strong> Materi Aljabar dan Geometri Dasar</p>
+            <p><strong>Bab III:</strong> Ujian Tengah Semester (UTS)</p>
+            <p><strong>Bab IV – V:</strong> Materi Geometri Lanjut dan Statistika</p>
+            <p><strong>Bab VI:</strong> Ujian Akhir Semester (UAS)</p>
+        </div>
+    </section>
+
+    <section class="section" id="bab">
+        <h2>Daftar Bab</h2>
+        <p style="text-align:center; color:#555; margin-bottom:10px;">
+            Klik pada setiap bab untuk membuka materi lengkap (file .html terpisah). Semua bab akan terbuka di tab baru.
+        </p>
+        <div class="chapter-grid">
+            <a href="1.html" target="_blank" class="chapter-card">
+                <span class="chapter-number">01</span>
+                <p class="chapter-label">Bab I</p>
+                <p class="chapter-title">Sistem Persamaan Linear Dua Variabel</p>
+            </a>
+            <a href="2.html" target="_blank" class="chapter-card">
+                <span class="chapter-number">02</span>
+                <p class="chapter-label">Bab II</p>
+                <p class="chapter-title">Kesebangunan dan Kongruensi</p>
+            </a>
+            <a href="3.html" target="_blank" class="chapter-card">
+                <span class="chapter-number">03</span>
+                <p class="chapter-label">Evaluasi</p>
+                <p class="chapter-title">Ujian Tengah Semester (UTS)</p>
+            </a>
+            <a href="4.html" target="_blank" class="chapter-card">
+                <span class="chapter-number">04</span>
+                <p class="chapter-label">Bab IV</p>
+                <p class="chapter-title">Transformasi Geometri</p>
+            </a>
+            <a href="5.html" target="_blank" class="chapter-card">
+                <span class="chapter-number">05</span>
+                <p class="chapter-label">Bab V</p>
+                <p class="chapter-title">Peluang Kejadian</p>
+            </a>
+            <a href="6.html" target="_blank" class="chapter-card">
+                <span class="chapter-number">06</span>
+                <p class="chapter-label">Evaluasi</p>
+                <p class="chapter-title">Ujian Akhir Semester (UAS)</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="section author-section" id="penulis">
+        <h2>Tentang Penulis</h2>
+        <p class="author-name">Yuni Hastuti, S.Pd</p>
+        <p class="author-role">Guru Matematika — MTsN 6 Agam</p>
+        <p class="author-bio">
+            Yuni Hastuti, S.Pd adalah guru matematika di MTsN 6 Agam yang berdedikasi dalam dunia pendidikan. 
+            Dengan pengalaman mengajar yang luas, beliau menyusun buku ini agar siswa dapat mempelajari matematika 
+            dengan cara yang menyenangkan dan bermakna. Buku ini merupakan hasil refleksi dari proses belajar mengajar 
+            di kelas, di mana setiap materi disesuaikan dengan kebutuhan dan kemampuan siswa.
+        </p>
+        <blockquote>
+            "Matematika bukan tentang menghafal rumus, melainkan tentang memahami pola dan melatih cara berpikir. 
+            Semoga buku ini menjadi teman belajar yang menyenangkan bagi seluruh siswa."
+        </blockquote>
+    </section>
+
+    <section class="section" id="kontak">
+        <h2>Informasi Kontak</h2>
+        <p style="text-align:center; color:#555;">
+            Untuk informasi lebih lanjut tentang buku ini, silakan hubungi:
+        </p>
+        <div class="contact-info">
+            <p>📧 Email: <a href="mailto:yunihastuti630@gmail.com">yunihastuti630@gmail.com</a></p>
+            <p>🏫 Institusi: MTsN 6 Agam</p>
+            <p>📅 Tahun Terbit: 2026</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <strong>Yuni Hastuti, S.Pd</strong> — MTsN 6 Agam</p>
+        <p>Matematika Kelas IX Semester I</p>
+        <p style="margin-top:5px; font-size:0.8rem;">Hak Cipta Dilindungi</p>
+    </footer>
+</body>
+</html>

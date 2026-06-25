@@ -1,0 +1,796 @@
+<!-- FILE: 2.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2 - Kesebangunan dan Kongruensi | Matematika Kelas IX</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f7ff;
+        }
+        nav {
+            background: #1a237e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+        nav ul li a:hover { opacity: 0.8; }
+        .breadcrumb {
+            background: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a {
+            color: #1a237e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { color: #999; margin: 0 8px; }
+        .hero {
+            background: linear-gradient(135deg, #00838f, #006064);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .hero .bab-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero .description {
+            max-width: 750px;
+            margin: 0 auto 25px;
+            font-size: 1.05rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .hero-buttons a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hero-buttons .btn-home { background: white; color: #006064; }
+        .hero-buttons .btn-quiz { background: #ff6f00; color: white; }
+        .hero-buttons .btn-next { background: #2e7d32; color: white; }
+        .hero-buttons a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .content {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .content-section h2 {
+            color: #006064;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #00838f;
+        }
+        .content-section h3 {
+            color: #00838f;
+            font-size: 1.2rem;
+            margin: 25px 0 12px;
+        }
+        .content-section p { margin-bottom: 15px; text-align: justify; }
+        .content-section ul, .content-section ol { margin: 15px 0 15px 30px; }
+        .content-section li { margin-bottom: 10px; }
+        .formula-box {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            border-left: 5px solid #00838f;
+            padding: 20px 25px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+        }
+        .formula-box h4 {
+            color: #006064;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .formula-box .formula {
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 10px;
+            color: #006064;
+            font-weight: 600;
+        }
+        .example-box {
+            background: #fff8e1;
+            border: 2px solid #ff8f00;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 20px 0;
+        }
+        .example-box h4 {
+            color: #e65100;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .example-box .step {
+            margin: 8px 0;
+            padding: 5px 0 5px 15px;
+            border-left: 3px solid #ff8f00;
+            margin-left: 10px;
+        }
+        .example-box .answer {
+            background: #c8e6c9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 12px;
+            font-weight: 600;
+            color: #1b5e20;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .info-box strong { color: #1b5e20; }
+        .warning-box {
+            background: #fce4ec;
+            border-left: 5px solid #c62828;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .warning-box strong { color: #b71c1c; }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .comparison-card {
+            background: #f5f7ff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #e3f2fd;
+            text-align: center;
+        }
+        .comparison-card h4 {
+            color: #006064;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+        .comparison-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .comparison-card ul {
+            text-align: left;
+            margin-left: 20px;
+            font-size: 0.9rem;
+        }
+        .condition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .condition-table th {
+            background: #006064;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .condition-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .condition-table tr:nth-child(even) { background: #f5f7ff; }
+        .exam-points {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff8f00;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 20px 0;
+        }
+        .exam-points h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .exam-points ul { margin-left: 20px; }
+        .exam-points li { margin-bottom: 8px; }
+        .bottom-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .bottom-nav a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s;
+        }
+        .bottom-nav a:hover { transform: translateY(-2px); }
+        .bottom-nav .btn-home { background: #006064; color: white; }
+        .bottom-nav .btn-quiz { background: #ff6f00; color: white; }
+        .bottom-nav .btn-next { background: #2e7d32; color: white; }
+        footer {
+            background: #006064;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #b2ebf2;
+        }
+        .footer-section p { margin-bottom: 8px; opacity: 0.9; font-size: 0.95rem; }
+        .footer-section a {
+            color: #b2ebf2;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .footer-section a:hover { color: white; text-decoration: underline; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.7rem; }
+            .content-section { padding: 25px 20px; }
+            .content-section h2 { font-size: 1.3rem; }
+            .bottom-nav { flex-direction: column; text-align: center; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Matematika Kelas IX</a></li>
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <strong>Bab 2</strong>
+    </div>
+
+    <section class="hero">
+        <span class="bab-label">BAB 2</span>
+        <h1>Kesebangunan dan Kongruensi</h1>
+        <p class="description">
+            Memahami konsep kesebangunan dan kongruensi pada bangun datar, khususnya segitiga dan segiempat. 
+            Mempelajari syarat, sifat-sifat, serta penerapannya dalam menyelesaikan permasalahan nyata 
+            seperti perhitungan tinggi bangunan, bayangan benda, dan skala peta.
+        </p>
+        <div class="hero-buttons">
+            <a href="index.html" class="btn-home">🏠 Beranda</a>
+            <a href="uji-formatif-2.html" class="btn-quiz">📝 Uji Formatif Bab 2</a>
+            <a href="3.html" class="btn-next">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <div class="content">
+        <!-- BAGIAN A -->
+        <div class="content-section">
+            <h2>A. Pengertian Kesebangunan</h2>
+            <p>
+                <strong>Kesebangunan</strong> adalah konsep dalam geometri yang menyatakan hubungan antara dua bangun datar 
+                yang memiliki <em>bentuk yang sama</em> tetapi <em>ukuran yang berbeda</em> (atau bisa juga sama). 
+                Dua bangun datar dikatakan sebangun jika memenuhi syarat-syarat tertentu yang akan dipelajari pada bab ini.
+            </p>
+            <p>
+                Konsep kesebangunan banyak ditemukan dalam kehidupan sehari-hari, misalnya: foto yang diperbesar atau diperkecil, 
+                peta dengan skala tertentu, miniatur bangunan, bayangan benda oleh cahaya, dan masih banyak lagi.
+            </p>
+
+            <div class="formula-box">
+                <h4>Definisi Kesebangunan:</h4>
+                <p style="text-align:center; font-size:1.05rem; padding:10px 0;">
+                    Dua bangun datar dikatakan <strong>sebangun</strong> jika:<br>
+                    (1) Sudut-sudut yang bersesuaian sama besar, dan<br>
+                    (2) Sisi-sisi yang bersesuaian memiliki perbandingan yang sama (senilai).
+                </p>
+            </div>
+
+            <h3>Notasi Kesebangunan</h3>
+            <p>
+                Jika bangun ABCD sebangun dengan bangun PQRS, maka ditulis:
+            </p>
+            <div class="formula-box">
+                <div class="formula">ABCD ~ PQRS</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:8px;">
+                    Simbol "~" dibaca "sebangun dengan"
+                </p>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Catatan Penting:</strong> Semua bangun yang kongruen pasti sebangun, 
+                tetapi tidak semua bangun yang sebangun pasti kongruen. Kongruensi adalah kasus khusus 
+                dari kesebangunan dengan faktor skala = 1.
+            </div>
+        </div>
+
+        <!-- BAGIAN B -->
+        <div class="content-section">
+            <h2>B. Syarat Dua Bangun Datar Sebangun</h2>
+            <p>
+                Dua bangun datar dikatakan sebangun jika memenuhi <strong>dua syarat utama</strong> berikut:
+            </p>
+
+            <h3>1. Syarat Pertama: Sudut-Sudut yang Bersesuaian Sama Besar</h3>
+            <p>
+                Setiap sudut pada bangun pertama harus sama besar dengan sudut yang bersesuaian pada bangun kedua. 
+                Urutan penamaan sudut sangat penting untuk menentukan pasangan sudut yang bersesuaian.
+            </p>
+
+            <h3>2. Syarat Kedua: Sisi-Sisi yang Bersesuaian Senilai</h3>
+            <p>
+                Perbandingan panjang sisi-sisi yang bersesuaian pada kedua bangun harus memiliki nilai yang sama 
+                (disebut <strong>faktor skala</strong> atau <strong>rasio kesebangunan</strong>).
+            </p>
+
+            <div class="formula-box">
+                <h4>Faktor Skala (k):</h4>
+                <div class="formula">k = sisi bangun kedua / sisi bangun pertama</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    Jika k > 1 → bangun kedua merupakan <em>perbesar</em><br>
+                    Jika k < 1 → bangun kedua merupakan <em>perkecil</em><br>
+                    Jika k = 1 → kedua bangun kongruen
+                </p>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Penerapan Kesebangunan pada Persegi Panjang:</h4>
+                <p>Persegi panjang ABCD memiliki panjang 8 cm dan lebar 6 cm. Persegi panjang PQRS memiliki panjang 16 cm dan lebar 12 cm. Apakah keduanya sebangun?</p>
+                <div class="step"><strong>Cek syarat 1:</strong> Semua sudut persegi panjang = 90° → sudut bersesuaian sama besar ✓</div>
+                <div class="step"><strong>Cek syarat 2:</strong> Perbandingan panjang = 16/8 = 2; Perbandingan lebar = 12/6 = 2 → senilai ✓</div>
+                <div class="answer">✅ Kedua persegi panjang SEBANGUN dengan faktor skala k = 2</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN C -->
+        <div class="content-section">
+            <h2>C. Kesebangunan pada Segitiga</h2>
+            <p>
+                Untuk segitiga, tidak perlu memeriksa semua sudut dan sisi. Cukup memenuhi <strong>salah satu</strong> 
+                dari tiga syarat berikut, maka dua segitiga sudah pasti sebangun.
+            </p>
+
+            <h3>1. Syarat Sudut-Sudut (AA / Sudut-Sudut)</h3>
+            <p>
+                Jika dua sudut pada sebuah segitiga sama besar dengan dua sudut pada segitiga lain, 
+                maka kedua segitiga tersebut sebangun. (Sudut ketiga otomatis sama karena jumlah sudut segitiga = 180°).
+            </p>
+
+            <h3>2. Syarat Sisi-Sudut-Sisi (SAS)</h3>
+            <p>
+                Jika dua sisi pada sebuah segitiga sebanding dengan dua sisi pada segitiga lain, 
+                dan sudut yang diapit sama besar, maka kedua segitiga tersebut sebangun.
+            </p>
+
+            <h3>3. Syarat Sisi-Sisi-Sisi (SSS)</h3>
+            <p>
+                Jika tiga sisi pada sebuah segitiga sebanding dengan tiga sisi pada segitiga lain, 
+                maka kedua segitiga tersebut sebangun.
+            </p>
+
+            <div class="formula-box">
+                <h4>Syarat Kesebangunan Segitiga:</h4>
+                <div class="formula">
+                    AA : ∠A = ∠P dan ∠B = ∠Q → △ABC ~ △PQR<br>
+                    SAS : AB/PQ = AC/PR dan ∠A = ∠P → △ABC ~ △PQR<br>
+                    SSS : AB/PQ = BC/QR = AC/PR → △ABC ~ △PQR
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Menggunakan Syarat AA:</h4>
+                <p>Pada △ABC diketahui ∠A = 60° dan ∠B = 80°. Pada △PQR diketahui ∠P = 60° dan ∠R = 40°. Buktikan kedua segitiga sebangun!</p>
+                <div class="step"><strong>△ABC:</strong> ∠A = 60°, ∠B = 80° → ∠C = 180° − 60° − 80° = 40°</div>
+                <div class="step"><strong>△PQR:</strong> ∠P = 60°, ∠R = 40° → ∠Q = 180° − 60° − 40° = 80°</div>
+                <div class="step"><strong>Pasangan sudut bersesuaian:</strong> ∠A = ∠P = 60° dan ∠B = ∠Q = 80°</div>
+                <div class="answer">✅ Terpenuhi syarat AA → △ABC ~ △PQR</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Menghitung Sisi yang Belum Diketahui:</h4>
+                <p>△ABC sebangun dengan △PQR. Jika AB = 6 cm, BC = 8 cm, dan PQ = 9 cm, tentukan QR!</p>
+                <div class="step"><strong>Faktor skala:</strong> k = PQ/AB = 9/6 = 3/2</div>
+                <div class="step"><strong>Maka:</strong> QR/BC = k → QR/8 = 3/2</div>
+                <div class="step"><strong>QR</strong> = 8 × 3/2 = <strong>12 cm</strong></div>
+                <div class="answer">✅ Panjang QR = 12 cm</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN D -->
+        <div class="content-section">
+            <h2>D. Pengertian Kongruensi</h2>
+            <p>
+                <strong>Kongruensi</strong> adalah konsep dalam geometri yang menyatakan hubungan antara dua bangun datar 
+                yang memiliki <em>bentuk DAN ukuran yang sama persis</em>. Dua bangun yang kongruen dapat saling berimpit 
+                sempurna jika salah satu bangun diletakkan di atas bangun lainnya.
+            </p>
+
+            <div class="formula-box">
+                <h4>Definisi Kongruensi:</h4>
+                <p style="text-align:center; font-size:1.05rem; padding:10px 0;">
+                    Dua bangun datar dikatakan <strong>kongruen</strong> jika:<br>
+                    (1) Sudut-sudut yang bersesuaian sama besar, dan<br>
+                    (2) Sisi-sisi yang bersesuaian sama panjang.
+                </p>
+            </div>
+
+            <h3>Notasi Kongruensi</h3>
+            <p>Jika bangun ABCD kongruen dengan bangun PQRS, maka ditulis:</p>
+            <div class="formula-box">
+                <div class="formula">ABCD ≅ PQRS</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:8px;">
+                    Simbol "≅" dibaca "kongruen dengan"
+                </p>
+            </div>
+        </div>
+
+        <!-- BAGIAN E -->
+        <div class="content-section">
+            <h2>E. Syarat Dua Bangun Datar Kongruen</h2>
+            <p>Dua bangun datar kongruen jika memenuhi kedua syarat berikut:</p>
+            <ol>
+                <li><strong>Sudut-sudut yang bersesuaian sama besar</strong> (∠A = ∠P, ∠B = ∠Q, dst.)</li>
+                <li><strong>Sisi-sisi yang bersesuaian sama panjang</strong> (AB = PQ, BC = QR, dst.)</li>
+            </ol>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="icon">🔷</div>
+                    <h4>SEBANGUN</h4>
+                    <ul>
+                        <li>Bentuk SAMA</li>
+                        <li>Ukuran BISA BERBEDA</li>
+                        <li>Sisi bersesuaian SENILAI</li>
+                        <li>Sudut bersesuaian SAMA</li>
+                        <li>Notasi: ~</li>
+                    </ul>
+                </div>
+                <div class="comparison-card">
+                    <div class="icon">🔶</div>
+                    <h4>KONGRUEN</h4>
+                    <ul>
+                        <li>Bentuk SAMA</li>
+                        <li>Ukuran SAMA PERSIS</li>
+                        <li>Sisi bersesuaian SAMA PANJANG</li>
+                        <li>Sudut bersesuaian SAMA</li>
+                        <li>Notasi: ≅</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Kongruensi Persegi:</h4>
+                <p>Dua buah persegi masing-masing memiliki sisi 5 cm. Apakah keduanya kongruen?</p>
+                <div class="step"><strong>Sisi:</strong> Semua sisi = 5 cm → sama panjang ✓</div>
+                <div class="step"><strong>Sudut:</strong> Semua sudut = 90° → sama besar ✓</div>
+                <div class="answer">✅ Kedua persegi KONGRUEN (faktor skala k = 1)</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN F -->
+        <div class="content-section">
+            <h2>F. Kongruensi pada Segitiga</h2>
+            <p>
+                Untuk segitiga, tidak perlu memeriksa semua sisi dan sudut. Cukup memenuhi <strong>salah satu</strong> 
+                dari empat syarat berikut, maka dua segitiga sudah pasti kongruen.
+            </p>
+
+            <h3>1. Syarat Sisi-Sisi-Sisi (SSS)</h3>
+            <p>Jika tiga sisi segitiga pertama sama panjang dengan tiga sisi segitiga kedua yang bersesuaian.</p>
+
+            <h3>2. Syarat Sisi-Sudut-Sisi (SAS)</h3>
+            <p>Jika dua sisi dan sudut yang diapit pada segitiga pertama sama dengan segitiga kedua.</p>
+
+            <h3>3. Syarat Sudut-Sisi-Sudut (ASA)</h3>
+            <p>Jika dua sudut dan sisi di antara kedua sudut pada segitiga pertama sama dengan segitiga kedua.</p>
+
+            <h3>4. Syarat Segitiga Siku-siku</h3>
+            <p>Jika pada segitiga siku-siku, sisi miring dan satu sisi lainnya sama panjang dengan segitiga siku-siku kedua.</p>
+
+            <div class="formula-box">
+                <h4>Syarat Kongruensi Segitiga:</h4>
+                <div class="formula">
+                    SSS : AB = PQ, BC = QR, AC = PR → △ABC ≅ △PQR<br>
+                    SAS : AB = PQ, ∠B = ∠Q, BC = QR → △ABC ≅ △PQR<br>
+                    ASA : ∠A = ∠P, AB = PQ, ∠B = ∠Q → △ABC ≅ △PQR<br>
+                    Siku-siku : sisi miring & satu sisi sama → △ABC ≅ △PQR
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Menggunakan Syarat SSS:</h4>
+                <p>Pada △ABC dan △PQR diketahui: AB = 5 cm, BC = 7 cm, AC = 8 cm, PQ = 5 cm, QR = 7 cm, PR = 8 cm. Buktikan kedua segitiga kongruen!</p>
+                <div class="step"><strong>Cek:</strong> AB = PQ = 5 cm ✓</div>
+                <div class="step"><strong>Cek:</strong> BC = QR = 7 cm ✓</div>
+                <div class="step"><strong>Cek:</strong> AC = PR = 8 cm ✓</div>
+                <div class="answer">✅ Terpenuhi syarat SSS → △ABC ≅ △PQR</div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Hubungan Kongruensi dan Kesebangunan:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Setiap dua segitiga yang <strong>kongruen</strong> pasti <strong>sebangun</strong> (dengan faktor skala k = 1).</li>
+                    <li>Tidak setiap dua segitiga yang <strong>sebangun</strong> pasti <strong>kongruen</strong> (kecuali k = 1).</li>
+                    <li>Kongruensi adalah kasus khusus dari kesebangunan.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN G -->
+        <div class="content-section">
+            <h2>G. Penerapan dalam Kehidupan Sehari-hari</h2>
+            <p>
+                Konsep kesebangunan banyak diterapkan dalam kehidupan nyata, terutama untuk mengukur tinggi atau jarak 
+                benda yang sulit diukur secara langsung.
+            </p>
+
+            <h3>Aplikasi Utama:</h3>
+            <ul>
+                <li><strong>Bayangan Benda:</strong> Menghitung tinggi pohon/bangunan menggunakan panjang bayangan dan tongkat pembanding.</li>
+                <li><strong>Skala Peta:</strong> Menghitung jarak sebenarnya dari jarak pada peta.</li>
+                <li><strong>Foto & Miniatur:</strong> Perbesar dan perkecil gambar dengan proporsi tetap.</li>
+                <li><strong>Arsitektur:</strong> Membuat maket bangunan dengan skala tertentu.</li>
+                <li><strong>Proyektor:</strong> Menghitung ukuran layar berdasarkan jarak proyektor.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 1: Bayangan Pohon</h4>
+                <p>
+                    Sebuah tongkat setinggi 1,5 m berdiri tegak di lapangan. Panjang bayangan tongkat adalah 2 m. 
+                    Pada saat yang sama, panjang bayangan sebuah pohon adalah 12 m. Berapakah tinggi pohon tersebut?
+                </p>
+                <div class="step"><strong>Model:</strong> Segitiga yang dibentuk tongkat dan bayangannya sebangun dengan segitiga pohon dan bayangannya.</div>
+                <div class="step"><strong>Perbandingan:</strong> tinggi tongkat / bayangan tongkat = tinggi pohon / bayangan pohon</div>
+                <div class="step">1,5 / 2 = tinggi pohon / 12</div>
+                <div class="step">Tinggi pohon = (1,5 × 12) / 2 = 18 / 2 = <strong>9 m</strong></div>
+                <div class="answer">✅ Tinggi pohon = 9 meter</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 2: Skala Peta</h4>
+                <p>
+                    Pada peta berskala 1 : 500.000, jarak antara kota A dan kota B adalah 6 cm. 
+                    Berapakah jarak sebenarnya kedua kota tersebut?
+                </p>
+                <div class="step"><strong>Skala:</strong> 1 : 500.000 artinya 1 cm pada peta = 500.000 cm = 5 km di kenyataan</div>
+                <div class="step"><strong>Jarak sebenarnya:</strong> 6 × 5 km = <strong>30 km</strong></div>
+                <div class="answer">✅ Jarak sebenarnya = 30 km</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 3: Perbandingan Sisi Segitiga Sebangun</h4>
+                <p>
+                    Sebuah segitiga memiliki sisi 3 cm, 4 cm, dan 5 cm. Segitiga lain sebangun dengan segitiga pertama 
+                    dan memiliki sisi terpanjang 15 cm. Tentukan keliling segitiga kedua!
+                </p>
+                <div class="step"><strong>Faktor skala:</strong> k = 15/5 = 3</div>
+                <div class="step"><strong>Sisi-sisi segitiga kedua:</strong> 3×3 = 9 cm, 4×3 = 12 cm, 5×3 = 15 cm</div>
+                <div class="step"><strong>Keliling:</strong> 9 + 12 + 15 = <strong>36 cm</strong></div>
+                <div class="answer">✅ Keliling segitiga kedua = 36 cm</div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Kesalahan Umum yang Perlu Dihindari:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Tidak memperhatikan urutan pasangan sudut/sisi yang bersesuaian.</li>
+                    <li>Kesalahan dalam menentukan faktor skala (terbalik pembilang-penyebut).</li>
+                    <li>Lupa menyamakan satuan sebelum menghitung perbandingan.</li>
+                    <li>Menganggap dua bangun sebangun hanya karena bentuknya "mirip" tanpa cek syarat.</li>
+                    <li>Kesalahan aritmatika saat menghitung perkalian silang.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN H -->
+        <div class="content-section">
+            <h2>H. Latihan Beragam Tingkat Kesulitan</h2>
+            <p>Untuk menguji pemahaman Anda, kerjakan latihan berikut:</p>
+
+            <h3>🟢 Tingkat Dasar</h3>
+            <ol>
+                <li>Sebutkan dua syarat dua bangun datar sebangun!</li>
+                <li>Sebutkan dua syarat dua bangun datar kongruen!</li>
+                <li>Dua segitiga sebangun dengan sisi-sisi 4 cm, 6 cm, 8 cm dan 8 cm, 12 cm, x cm. Tentukan nilai x!</li>
+            </ol>
+
+            <h3>🟡 Tingkat Menengah</h3>
+            <ol start="4">
+                <li>Sebuah foto berukuran 20 cm × 30 cm akan diperkecil sehingga lebar menjadi 10 cm. Tentukan panjang foto setelah diperkecil!</li>
+                <li>Pada peta berskala 1 : 200.000, jarak dua kota = 8 cm. Hitung jarak sebenarnya dalam km!</li>
+                <li>△ABC sebangun dengan △PQR. Jika AB = 9 cm, BC = 12 cm, dan PQ = 6 cm, tentukan QR!</li>
+            </ol>
+
+            <h3>🔴 Tingkat Pengayaan (HOTS)</h3>
+            <ol start="7">
+                <li>Seorang anak setinggi 150 cm berdiri 6 m dari sebuah tiang. Panjang bayangan anak 2 m dan panjang bayangan tiang 10 m. Hitung tinggi tiang!</li>
+                <li>Dua segitiga sebangun dengan perbandingan sisi 2 : 5. Jika luas segitiga kecil 16 cm², tentukan luas segitiga besar!</li>
+                <li>Buktikan bahwa dua segitiga dengan sisi (3, 4, 5) dan (9, 12, 15) adalah sebangun, kemudian tentukan faktor skalanya!</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>💡 Kunci Jawaban Singkat:</strong>
+                <ul style="margin-top:10px;">
+                    <li>3. x = 10 cm</li>
+                    <li>4. Panjang = 15 cm</li>
+                    <li>5. Jarak sebenarnya = 16 km</li>
+                    <li>6. QR = 8 cm</li>
+                    <li>7. Tinggi tiang = 10 m</li>
+                    <li>8. Luas = 100 cm² (perbandingan luas = kuadrat faktor skala)</li>
+                    <li>9. Sebangun (SSS), faktor skala = 3</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN I -->
+        <div class="content-section">
+            <div class="exam-points">
+                <h3>🎯 Poin Penting untuk Ujian</h3>
+                <ul>
+                    <li>Pahami perbedaan mendasar antara <strong>kesebangunan</strong> dan <strong>kongruensi</strong>.</li>
+                    <li>Hafalkan <strong>dua syarat bangun sebangun</strong>: sudut bersesuaian sama & sisi bersesuaian senilai.</li>
+                    <li>Hafalkan <strong>dua syarat bangun kongruen</strong>: sudut bersesuaian sama & sisi bersesuaian sama panjang.</li>
+                    <li>Kuasai <strong>tiga syarat segitiga sebangun</strong>: AA, SAS, SSS.</li>
+                    <li>Kuasai <strong>empat syarat segitiga kongruen</strong>: SSS, SAS, ASA, Siku-siku.</li>
+                    <li>Mampu menghitung <strong>faktor skala</strong> dan menggunakannya untuk mencari sisi yang belum diketahui.</li>
+                    <li>Mampu menyelesaikan <strong>soal cerita</strong> tentang bayangan, skala peta, dan perbandingan.</li>
+                    <li>Perhatikan <strong>urutan penamaan</strong> sudut/sisi saat menentukan pasangan yang bersesuaian.</li>
+                    <li>Ingat: <strong>perbandingan luas</strong> = kuadrat faktor skala.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN J -->
+        <div class="content-section">
+            <h2>I. Relevansi Kesebangunan dan Kongruensi dalam Pembelajaran</h2>
+            <p>
+                Penguasaan materi kesebangunan dan kongruensi sangat penting bagi siswa kelas IX karena:
+            </p>
+            <ul>
+                <li><strong>Dasar Geometri Lanjut:</strong> Menjadi fondasi untuk mempelajari trigonometri, transformasi geometri, dan geometri analitik.</li>
+                <li><strong>Aplikasi Praktis:</strong> Banyak digunakan dalam arsitektur, teknik sipil, kartografi, dan desain grafis.</li>
+                <li><strong>Kemampuan Visual-Spasial:</strong> Melatih kemampuan membayangkan hubungan bentuk dan ukuran dalam ruang.</li>
+                <li><strong>Penalaran Logis:</strong> Melatih kemampuan membuktikan dan menarik kesimpulan berdasarkan syarat-syarat tertentu.</li>
+                <li><strong>Persiapan Ujian:</strong> Materi ini selalu muncul dalam UTS, UAS, maupun ujian seleksi masuk jenjang berikutnya.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>📚 Saran Belajar:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Buat catatan khusus tentang syarat-syarat kesebangunan dan kongruensi.</li>
+                    <li>Latihan menggambar bangun sebangun dan kongruen dengan skala.</li>
+                    <li>Perbanyak soal cerita untuk melatih penerapan konsep.</li>
+                    <li>Gunakan Uji Formatif Bab 2 untuk mengukur pemahaman Anda.</li>
+                    <li>Diskusikan dengan teman jika menemui kesulitan dalam menentukan pasangan sudut/sisi bersesuaian.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasi Bawah -->
+    <div class="bottom-nav">
+        <a href="index.html" class="btn-home">🏠 Kembali ke Beranda</a>
+        <a href="uji-formatif-2.html" class="btn-quiz">✍️ Uji Formatif Bab 2</a>
+        <a href="3.html" class="btn-next">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Matematika Kelas IX</h3>
+                <p>Buku ajar untuk siswa MTs/SMP kelas 9 semester I.</p>
+                <p>Sistematis, komunikatif, dan aplikatif.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <p>📧 <a href="mailto:yunihastuti630@gmail.com" style="display:inline;">yunihastuti630@gmail.com</a></p>
+                <p>🏫 MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>Yuni Hastuti, S.Pd</strong> — MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,938 @@
+<!-- FILE: uji-formatif-5.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 5 | Peluang Kejadian</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: linear-gradient(135deg, #e65100 0%, #bf360c 100%);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        .back-link {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 10px 20px;
+            margin: 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        .back-link:hover { background: rgba(255,255,255,0.25); }
+        .header {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+        }
+        .header .label {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .toc {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .toc a {
+            color: #bf360c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .toc a:hover { text-decoration: underline; }
+        .score-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .score-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .score-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+        .score-card h3 {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .score-card .score {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #bf360c;
+        }
+        .score-card .detail {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 3px;
+        }
+        .identity-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .identity-section h2 {
+            color: #bf360c;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fff3e0;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        .form-group label .required { color: #c62828; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #bf360c;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff6f00;
+            padding: 12px 18px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #e65100;
+        }
+        .section-title {
+            background: linear-gradient(135deg, #e65100, #bf360c);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .section-title .icon { font-size: 1.5rem; }
+        .section-title h2 { font-size: 1.2rem; }
+        .section-title .info {
+            margin-left: auto;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        .question-card {
+            background: white;
+            padding: 25px 30px;
+            margin-bottom: 2px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .question-card:last-of-type { border-radius: 0 0 12px 12px; }
+        .question-number {
+            display: inline-block;
+            background: #bf360c;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 0.95rem;
+        }
+        .question-text {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #222;
+            line-height: 1.7;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-left: 42px;
+        }
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+        .option:hover {
+            background: #fff3e0;
+            border-color: #e65100;
+        }
+        .option input[type="radio"] {
+            margin-right: 12px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        .option.correct {
+            background: #c8e6c9 !important;
+            border-color: #2e7d32 !important;
+        }
+        .option.incorrect {
+            background: #ffcdd2 !important;
+            border-color: #c62828 !important;
+        }
+        .essay-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            margin-top: 10px;
+            transition: border-color 0.3s;
+        }
+        .essay-textarea:focus {
+            outline: none;
+            border-color: #bf360c;
+        }
+        .word-count {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .action-buttons button, .action-buttons a {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .action-buttons button:hover, .action-buttons a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-submit { background: #2e7d32; color: white; }
+        .btn-pdf { background: #c62828; color: white; }
+        .btn-score { background: #ff6f00; color: white; }
+        .btn-reset { background: #616161; color: white; }
+        .result-section {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .result-section.show { display: block; }
+        .result-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #fff3e0;
+            margin-bottom: 25px;
+        }
+        .result-header .trophy { font-size: 3rem; margin-bottom: 10px; }
+        .result-header h2 {
+            color: #bf360c;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .final-score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #2e7d32;
+            margin: 15px 0;
+        }
+        .final-score .max {
+            font-size: 1.5rem;
+            color: #888;
+            font-weight: 500;
+        }
+        .result-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .result-detail {
+            background: #fff8f0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .result-detail .label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .result-detail .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #bf360c;
+        }
+        .nav-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .nav-bottom a {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            background: white;
+            color: #bf360c;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .nav-bottom a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .nav-bottom a.next { background: #2e7d32; color: white; }
+        footer {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            padding: 30px 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .footer-info {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .footer-info .author {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .footer-info .detail {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        .footer-info .links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-info .links a {
+            color: #ffe0b2;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .footer-info .links a:hover { color: white; text-decoration: underline; }
+        .footer-copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5rem; }
+            .score-summary { grid-template-columns: 1fr; }
+            .options { margin-left: 0; }
+            .question-card { padding: 20px; }
+            .result-details { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="5.html" class="back-link">← Kembali ke Bab 5</a>
+
+    <div class="header">
+        <span class="label">Uji Formatif · Peluang Kejadian</span>
+        <h1>📖 Uji Formatif · Bab 5</h1>
+        <p><strong>Peluang Kejadian</strong></p>
+        <p style="margin-top:8px; font-size:0.9rem; opacity:0.85;">
+            Materi: Pengertian, ruang sampel, kejadian, peluang teoritik dan empirik, aturan penjumlahan dan perkalian, 
+            peluang komplemen, serta penerapannya dalam kehidupan sehari-hari.
+        </p>
+    </div>
+
+    <div class="container">
+        <div class="toc">
+            <a href="index.html">📚 Daftar Isi</a>
+        </div>
+
+        <!-- Ringkasan Skor -->
+        <div class="score-summary">
+            <div class="score-card">
+                <div class="icon">📋</div>
+                <h3>Bagian A: Pilihan Ganda</h3>
+                <div class="score" id="pgScore">0</div>
+                <div class="detail">10 soal · skor 10/soal · total 100</div>
+            </div>
+            <div class="score-card">
+                <div class="icon">✍️</div>
+                <h3>Bagian B: Essay</h3>
+                <div class="score" id="essayScore">0</div>
+                <div class="detail">5 soal · skor 20/soal · total 100</div>
+            </div>
+            <div class="score-card">
+                <div class="icon">🏆</div>
+                <h3>Skor Akhir</h3>
+                <div class="score" id="finalScore">0</div>
+                <div class="detail">Rata-rata dari PG & Essay</div>
+            </div>
+        </div>
+
+        <!-- Identitas Siswa -->
+        <div class="identity-section">
+            <h2>📋 Identitas Siswa</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label>NIS <span class="required">*</span></label>
+                    <input type="text" id="nis" placeholder="Nomor Induk Siswa">
+                </div>
+                <div class="form-group">
+                    <label>📅 Tanggal Ujian</label>
+                    <input type="date" id="tanggal">
+                </div>
+                <div class="form-group">
+                    <label>Kelas <span class="required">*</span></label>
+                    <select id="kelas">
+                        <option value="">Pilih Kelas</option>
+                        <option value="IX A">IX A</option>
+                        <option value="IX B">IX B</option>
+                        <option value="IX C">IX C</option>
+                        <option value="IX D">IX D</option>
+                        <option value="IX E">IX E</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mata Pelajaran</label>
+                    <input type="text" value="Matematika" readonly style="background:#f5f7ff;">
+                </div>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select id="semester">
+                        <option value="">Pilih Semester</option>
+                        <option value="Semester 1 (Ganjil)" selected>Semester 1 (Ganjil)</option>
+                        <option value="Semester 2 (Genap)">Semester 2 (Genap)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="warning-box">
+                ⚠️ <strong>Perhatian:</strong> Harap selesaikan semua 10 soal pilihan ganda dan 5 soal essay dengan teliti! 
+                Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu sebelum mengerjakan.
+            </div>
+        </div>
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <div class="section-title">
+            <span class="icon">📋</span>
+            <h2>Bagian A: Pilihan Ganda</h2>
+            <span class="info">10 soal · skor 10 per soal</span>
+        </div>
+
+        <!-- Soal 1 -->
+        <div class="question-card" data-correct="B">
+            <div class="question-text">
+                <span class="question-number">1</span>
+                Sebuah dadu dilempar satu kali. Peluang muncul mata dadu prima adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q1" id="q1a" value="A"><label for="q1a">A. 1/6</label></div>
+                <div class="option"><input type="radio" name="q1" id="q1b" value="B"><label for="q1b">B. 2/3</label></div>
+                <div class="option"><input type="radio" name="q1" id="q1c" value="C"><label for="q1c">C. 1/2</label></div>
+                <div class="option"><input type="radio" name="q1" id="q1d" value="D"><label for="q1d">D. 5/6</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="question-card" data-correct="C">
+            <div class="question-text">
+                <span class="question-number">2</span>
+                Dua koin dilempar bersamaan. Peluang muncul dua angka adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q2" id="q2a" value="A"><label for="q2a">A. 1/2</label></div>
+                <div class="option"><input type="radio" name="q2" id="q2b" value="B"><label for="q2b">B. 1/3</label></div>
+                <div class="option"><input type="radio" name="q2" id="q2c" value="C"><label for="q2c">C. 1/4</label></div>
+                <div class="option"><input type="radio" name="q2" id="q2d" value="D"><label for="q2d">D. 3/4</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="question-card" data-correct="A">
+            <div class="question-text">
+                <span class="question-number">3</span>
+                Dari satu set kartu bridge (52 kartu), peluang terambilnya kartu berwarna merah (hati atau wajik) adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q3" id="q3a" value="A"><label for="q3a">A. 1/2</label></div>
+                <div class="option"><input type="radio" name="q3" id="q3b" value="B"><label for="q3b">B. 1/4</label></div>
+                <div class="option"><input type="radio" name="q3" id="q3c" value="C"><label for="q3c">C. 1/13</label></div>
+                <div class="option"><input type="radio" name="q3" id="q3d" value="D"><label for="q3d">D. 1/3</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 4 -->
+        <div class="question-card" data-correct="D">
+            <div class="question-text">
+                <span class="question-number">4</span>
+                Dua dadu dilempar bersamaan. Peluang muncul jumlah mata dadu sama dengan 7 adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q4" id="q4a" value="A"><label for="q4a">A. 1/12</label></div>
+                <div class="option"><input type="radio" name="q4" id="q4b" value="B"><label for="q4b">B. 5/36</label></div>
+                <div class="option"><input type="radio" name="q4" id="q4c" value="C"><label for="q4c">C. 1/9</label></div>
+                <div class="option"><input type="radio" name="q4" id="q4d" value="D"><label for="q4d">D. 1/6</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 5 -->
+        <div class="question-card" data-correct="B">
+            <div class="question-text">
+                <span class="question-number">5</span>
+                Sebuah koin dilempar 80 kali dan muncul angka sebanyak 46 kali. Peluang empirik muncul angka adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q5" id="q5a" value="A"><label for="q5a">A. 0,46</label></div>
+                <div class="option"><input type="radio" name="q5" id="q5b" value="B"><label for="q5b">B. 0,575</label></div>
+                <div class="option"><input type="radio" name="q5" id="q5c" value="C"><label for="q5c">C. 0,5</label></div>
+                <div class="option"><input type="radio" name="q5" id="q5d" value="D"><label for="q5d">D. 0,8</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 6 -->
+        <div class="question-card" data-correct="C">
+            <div class="question-text">
+                <span class="question-number">6</span>
+                Jika P(A) = 0,4 dan P(B) = 0,3 serta A dan B saling lepas, maka P(A ∪ B) adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q6" id="q6a" value="A"><label for="q6a">A. 0,12</label></div>
+                <div class="option"><input type="radio" name="q6" id="q6b" value="B"><label for="q6b">B. 0,58</label></div>
+                <div class="option"><input type="radio" name="q6" id="q6c" value="C"><label for="q6c">C. 0,7</label></div>
+                <div class="option"><input type="radio" name="q6" id="q6d" value="D"><label for="q6d">D. 1,2</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 7 -->
+        <div class="question-card" data-correct="A">
+            <div class="question-text">
+                <span class="question-number">7</span>
+                Peluang seorang siswa lulus ujian matematika adalah 0,75 dan lulus ujian IPA adalah 0,8. Jika kedua kejadian saling bebas, peluang siswa tersebut lulus kedua ujian adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q7" id="q7a" value="A"><label for="q7a">A. 0,6</label></div>
+                <div class="option"><input type="radio" name="q7" id="q7b" value="B"><label for="q7b">B. 0,55</label></div>
+                <div class="option"><input type="radio" name="q7" id="q7c" value="C"><label for="q7c">C. 1,55</label></div>
+                <div class="option"><input type="radio" name="q7" id="q7d" value="D"><label for="q7d">D. 0,9375</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 8 -->
+        <div class="question-card" data-correct="B">
+            <div class="question-text">
+                <span class="question-number">8</span>
+                Jika peluang hari ini hujan adalah 0,35, maka peluang hari ini <strong>tidak</strong> hujan adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q8" id="q8a" value="A"><label for="q8a">A. 0,35</label></div>
+                <div class="option"><input type="radio" name="q8" id="q8b" value="B"><label for="q8b">B. 0,65</label></div>
+                <div class="option"><input type="radio" name="q8" id="q8c" value="C"><label for="q8c">C. 1,35</label></div>
+                <div class="option"><input type="radio" name="q8" id="q8d" value="D"><label for="q8d">D. 0,5</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 9 -->
+        <div class="question-card" data-correct="D">
+            <div class="question-text">
+                <span class="question-number">9</span>
+                Dalam sebuah kotak terdapat 5 bola merah dan 3 bola putih. Jika satu bola diambil secara acak, peluang terambilnya bola <strong>bukan</strong> merah adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q9" id="q9a" value="A"><label for="q9a">A. 5/8</label></div>
+                <div class="option"><input type="radio" name="q9" id="q9b" value="B"><label for="q9b">B. 3/5</label></div>
+                <div class="option"><input type="radio" name="q9" id="q9c" value="C"><label for="q9c">C. 5/3</label></div>
+                <div class="option"><input type="radio" name="q9" id="q9d" value="D"><label for="q9d">D. 3/8</label></div>
+            </div>
+        </div>
+
+        <!-- Soal 10 -->
+        <div class="question-card" data-correct="C">
+            <div class="question-text">
+                <span class="question-number">10</span>
+                Tiga koin dilempar bersamaan. Peluang muncul <strong>paling sedikit</strong> satu angka adalah…
+            </div>
+            <div class="options">
+                <div class="option"><input type="radio" name="q10" id="q10a" value="A"><label for="q10a">A. 1/8</label></div>
+                <div class="option"><input type="radio" name="q10" id="q10b" value="B"><label for="q10b">B. 3/8</label></div>
+                <div class="option"><input type="radio" name="q10" id="q10c" value="C"><label for="q10c">C. 7/8</label></div>
+                <div class="option"><input type="radio" name="q10" id="q10d" value="D"><label for="q10d">D. 1/2</label></div>
+            </div>
+        </div>
+
+        <!-- BAGIAN B: ESSAY -->
+        <div class="section-title">
+            <span class="icon">✍️</span>
+            <h2>Bagian B: Essay</h2>
+            <span class="info">5 soal · skor 20 per soal</span>
+        </div>
+
+        <!-- Essay 1 -->
+        <div class="question-card">
+            <div class="question-text">
+                <span class="question-number">1</span>
+                Jelaskan perbedaan mendasar antara <strong>peluang teoritik</strong> dan <strong>peluang empirik</strong>! 
+                Berikan masing-masing satu contoh konkret beserta perhitungannya! Jelaskan juga hubungan antara kedua jenis peluang tersebut!
+            </div>
+            <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            <div class="word-count">0 kata</div>
+        </div>
+
+        <!-- Essay 2 -->
+        <div class="question-card">
+            <div class="question-text">
+                <span class="question-number">2</span>
+                Dua dadu dilempar bersamaan. Tentukan:
+                <br>(a) Ruang sampel dan n(S)!
+                <br>(b) Peluang muncul jumlah mata dadu = 9!
+                <br>(c) Peluang muncul jumlah mata dadu lebih dari 10!
+                <br>(d) Peluang muncul jumlah mata dadu kurang dari 5!
+                <br>Tuliskan langkah-langkah penyelesaiannya secara lengkap!
+            </div>
+            <textarea class="essay-textarea" placeholder="Tulis langkah-langkah penyelesaian Anda di sini..."></textarea>
+            <div class="word-count">0 kata</div>
+        </div>
+
+        <!-- Essay 3 -->
+        <div class="question-card">
+            <div class="question-text">
+                <span class="question-number">3</span>
+                Dalam sebuah kotak terdapat 6 bola merah, 4 bola biru, dan 5 bola hijau. Tiga bola diambil satu per satu <strong>tanpa pengembalian</strong>. 
+                Tentukan peluang terambilnya bola merah pada pengambilan pertama, bola biru pada pengambilan kedua, dan bola hijau pada pengambilan ketiga! 
+                Jelaskan mengapa kejadian ini bersifat bersyarat (tidak saling bebas)!
+            </div>
+            <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            <div class="word-count">0 kata</div>
+        </div>
+
+        <!-- Essay 4 -->
+        <div class="question-card">
+            <div class="question-text">
+                <span class="question-number">4</span>
+                <strong>Soal Cerita:</strong> Dalam sebuah kelas terdapat 40 siswa. 25 siswa menyukai matematika, 20 siswa menyukai IPA, dan 10 siswa menyukai keduanya. 
+                Jika satu siswa dipilih secara acak, tentukan:
+                <br>(a) Peluang siswa tersebut menyukai matematika atau IPA!
+                <br>(b) Peluang siswa tersebut hanya menyukai matematika (tidak IPA)!
+                <br>(c) Peluang siswa tersebut tidak menyukai keduanya!
+                <br>Tuliskan langkah-langkah penyelesaiannya dengan menggunakan aturan penjumlahan peluang!
+            </div>
+            <textarea class="essay-textarea" placeholder="Tulis langkah-langkah penyelesaian Anda di sini..."></textarea>
+            <div class="word-count">0 kata</div>
+        </div>
+
+        <!-- Essay 5 -->
+        <div class="question-card">
+            <div class="question-text">
+                <span class="question-number">5</span>
+                Jelaskan konsep <strong>peluang komplemen</strong> dan berikan rumusnya! 
+                Berikan minimal dua contoh soal yang penyelesaiannya lebih mudah menggunakan konsep komplemen daripada menghitung langsung! 
+                Jelaskan mengapa penggunaan komplemen lebih efisien pada contoh-contoh tersebut!
+            </div>
+            <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            <div class="word-count">0 kata</div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="action-buttons">
+            <button class="btn-submit" onclick="submitQuiz()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+            <button class="btn-pdf" onclick="downloadPDF()">📥 UNDUH PDF LENGKAP</button>
+            <button class="btn-score" onclick="downloadScore()">📄 UNDUH SKOR (TXT)</button>
+            <button class="btn-reset" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- Hasil Uji Formatif -->
+        <div class="result-section" id="resultSection">
+            <div class="result-header">
+                <div class="trophy">🏆</div>
+                <h2>Hasil Uji Formatif</h2>
+                <div class="final-score">
+                    <span id="resultFinalScore">—</span><span class="max">/ 100</span>
+                </div>
+                <p id="resultMessage" style="color:#666;"></p>
+            </div>
+            <div class="result-details">
+                <div class="result-detail">
+                    <div class="label">📋 Skor PG</div>
+                    <div class="value" id="resultPG">0/100</div>
+                </div>
+                <div class="result-detail">
+                    <div class="label">✍️ Skor Essay</div>
+                    <div class="value" id="resultEssay">0/100</div>
+                </div>
+                <div class="result-detail">
+                    <div class="label">👤 Nama</div>
+                    <div class="value" id="resultNama" style="font-size:1rem;">—</div>
+                </div>
+                <div class="result-detail">
+                    <div class="label">🆔 NIS</div>
+                    <div class="value" id="resultNIS" style="font-size:1rem;">—</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="nav-bottom">
+            <a href="5.html">📘 Kembali ke Bab 5</a>
+            <a href="6.html" class="next">Lanjut ke Bab 6 (UAS) →</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-info">
+            <div class="author">Yuni Hastuti, S.Pd.</div>
+            <div class="detail">Guru Matematika · MTsN 6 Agam</div>
+            <div class="detail">© 2026 · Matematika Kelas IX Semester I · Hak Cipta Dilindungi</div>
+            <div class="links">
+                <a href="mailto:yunihastuti630@gmail.com">📧 yunihastuti630@gmail.com</a>
+                <a href="index.html">🎬 Video Sinopsis Buku</a>
+                <a href="#">🛒 Beli Buku</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set tanggal hari ini
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        // Hitung kata pada essay
+        document.querySelectorAll('.essay-textarea').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                this.nextElementSibling.textContent = words + ' kata';
+            });
+        });
+
+        // Kunci jawaban PG
+        const answerKey = {
+            q1: 'B', q2: 'C', q3: 'A', q4: 'D', q5: 'B',
+            q6: 'C', q7: 'A', q8: 'B', q9: 'D', q10: 'C'
+        };
+
+        function submitQuiz() {
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            const kelas = document.getElementById('kelas').value;
+
+            if (!nama || !nis || !kelas) {
+                alert('⚠️ Harap isi Nama Lengkap, NIS, dan Kelas terlebih dahulu!');
+                return;
+            }
+
+            // Hitung skor PG
+            let pgScore = 0;
+            const questionCards = document.querySelectorAll('.question-card[data-correct]');
+            
+            questionCards.forEach((card, index) => {
+                const correct = card.dataset.correct;
+                const questionNum = 'q' + (index + 1);
+                const selected = card.querySelector(`input[name="${questionNum}"]:checked`);
+                
+                // Reset styling
+                card.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+
+                // Tandai jawaban benar
+                const correctOption = card.querySelector(`input[value="${correct}"]`).parentElement;
+                correctOption.classList.add('correct');
+
+                if (selected) {
+                    if (selected.value === correct) {
+                        pgScore += 10;
+                    } else {
+                        selected.parentElement.classList.add('incorrect');
+                    }
+                }
+            });
+
+            // Hitung skor Essay
+            let essayScore = 0;
+            const essays = document.querySelectorAll('.essay-textarea');
+            let filledEssays = 0;
+            essays.forEach(essay => {
+                const words = essay.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                if (words >= 20) {
+                    essayScore += 20;
+                    filledEssays++;
+                } else if (words >= 10) {
+                    essayScore += 15;
+                    filledEssays++;
+                } else if (words > 0) {
+                    essayScore += 10;
+                    filledEssays++;
+                }
+            });
+
+            const finalScore = Math.round((pgScore + essayScore) / 2);
+
+            // Update tampilan
+            document.getElementById('pgScore').textContent = pgScore;
+            document.getElementById('essayScore').textContent = essayScore;
+            document.getElementById('finalScore').textContent = finalScore;
+
+            // Tampilkan hasil
+            document.getElementById('resultFinalScore').textContent = finalScore;
+            document.getElementById('resultPG').textContent = pgScore + '/100';
+            document.getElementById('resultEssay').textContent = essayScore + '/100';
+            document.getElementById('resultNama').textContent = nama;
+            document.getElementById('resultNIS').textContent = nis;
+
+            let message = '';
+            if (finalScore >= 85) message = '🌟 Luar biasa! Anda sangat menguasai materi Peluang Kejadian!';
+            else if (finalScore >= 70) message = '👍 Bagus! Pemahaman Anda sudah baik.';
+            else if (finalScore >= 55) message = '💪 Cukup baik, terus berlatih untuk meningkatkan pemahaman.';
+            else message = '📚 Perlu belajar lebih giat. Ulangi materi Bab 5 dan coba lagi!';
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultSection').classList.add('show');
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function downloadPDF() {
+            alert('📥 Fitur unduh PDF akan segera tersedia!\n\nSilakan gunakan fitur Print (Ctrl+P) pada browser untuk menyimpan sebagai PDF.');
+        }
+
+        function downloadScore() {
+            const nama = document.getElementById('nama').value || '—';
+            const nis = document.getElementById('nis').value || '—';
+            const kelas = document.getElementById('kelas').value || '—';
+            const tanggal = document.getElementById('tanggal').value || '—';
+            const pg = document.getElementById('pgScore').textContent;
+            const essay = document.getElementById('essayScore').textContent;
+            const final = document.getElementById('finalScore').textContent;
+
+            const content = `HASIL UJI FORMATIF BAB 5
+Peluang Kejadian
+========================================
+
+Nama    : ${nama}
+NIS     : ${nis}
+Kelas   : ${kelas}
+Tanggal : ${tanggal}
+
+SKOR:
+- Pilihan Ganda : ${pg}/100
+- Essay         : ${essay}/100
+- Skor Akhir    : ${final}/100
+
+========================================
+Matematika Kelas IX Semester I
+Penulis: Yuni Hastuti, S.Pd.
+MTsN 6 Agam | 2026
+`;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Skor-Uji-Formatif-Bab5-${nama.replace(/\s+/g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function resetQuiz() {
+            if (!confirm('🔄 Yakin ingin mengulang ujian? Semua jawaban akan dihapus.')) return;
+            
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.essay-textarea').forEach(t => {
+                t.value = '';
+                t.nextElementSibling.textContent = '0 kata';
+            });
+            document.querySelectorAll('.option').forEach(o => {
+                o.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('pgScore').textContent = '0';
+            document.getElementById('essayScore').textContent = '0';
+            document.getElementById('finalScore').textContent = '0';
+            document.getElementById('resultSection').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

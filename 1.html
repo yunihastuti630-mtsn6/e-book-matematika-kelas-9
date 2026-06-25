@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1 - Sistem Persamaan Linear Dua Variabel | Matematika Kelas IX</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f7ff;
+        }
+        nav {
+            background: #1a237e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+        nav ul li a:hover { opacity: 0.8; }
+        .breadcrumb {
+            background: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+        .breadcrumb a {
+            color: #1a237e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .breadcrumb span { color: #999; margin: 0 8px; }
+        .hero {
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .hero .bab-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero .description {
+            max-width: 750px;
+            margin: 0 auto 25px;
+            font-size: 1.05rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .hero-buttons a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .hero-buttons .btn-home {
+            background: white;
+            color: #1a237e;
+        }
+        .hero-buttons .btn-quiz {
+            background: #ff6f00;
+            color: white;
+        }
+        .hero-buttons .btn-next {
+            background: #2e7d32;
+            color: white;
+        }
+        .hero-buttons a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .content {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .content-section h2 {
+            color: #1a237e;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #1565c0;
+        }
+        .content-section h3 {
+            color: #0d47a1;
+            font-size: 1.2rem;
+            margin: 25px 0 12px;
+        }
+        .content-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .content-section ul, .content-section ol {
+            margin: 15px 0 15px 30px;
+        }
+        .content-section li {
+            margin-bottom: 10px;
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 5px solid #1565c0;
+            padding: 20px 25px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+        }
+        .formula-box h4 {
+            color: #1a237e;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .formula-box .formula {
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 10px;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .example-box {
+            background: #fff8e1;
+            border: 2px solid #ff8f00;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 20px 0;
+        }
+        .example-box h4 {
+            color: #e65100;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .example-box .step {
+            margin: 8px 0;
+            padding-left: 15px;
+            border-left: 3px solid #ff8f00;
+            margin-left: 10px;
+            padding: 5px 0 5px 15px;
+        }
+        .example-box .answer {
+            background: #c8e6c9;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 12px;
+            font-weight: 600;
+            color: #1b5e20;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .info-box strong { color: #1b5e20; }
+        .warning-box {
+            background: #fce4ec;
+            border-left: 5px solid #c62828;
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .warning-box strong { color: #b71c1c; }
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .method-card {
+            background: #f5f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e3f2fd;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .method-card:hover {
+            transform: translateY(-3px);
+            border-color: #1565c0;
+        }
+        .method-card .icon { font-size: 2rem; margin-bottom: 8px; }
+        .method-card h4 { color: #1a237e; margin-bottom: 8px; font-size: 1rem; }
+        .method-card p { font-size: 0.85rem; color: #555; }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #1a237e;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:nth-child(even) { background: #f5f7ff; }
+        .exam-points {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff8f00;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 20px 0;
+        }
+        .exam-points h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .exam-points ul { margin-left: 20px; }
+        .exam-points li { margin-bottom: 8px; }
+        .bottom-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .bottom-nav a {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.3s;
+        }
+        .bottom-nav a:hover { transform: translateY(-2px); }
+        .bottom-nav .btn-home { background: #1a237e; color: white; }
+        .bottom-nav .btn-quiz { background: #ff6f00; color: white; }
+        .bottom-nav .btn-next { background: #2e7d32; color: white; }
+        footer {
+            background: #1a237e;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #bbdefb;
+        }
+        .footer-section p { margin-bottom: 8px; opacity: 0.9; font-size: 0.95rem; }
+        .footer-section a {
+            color: #bbdefb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .footer-section a:hover { color: white; text-decoration: underline; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.7rem; }
+            .content-section { padding: 25px 20px; }
+            .content-section h2 { font-size: 1.3rem; }
+            .bottom-nav { flex-direction: column; text-align: center; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Matematika Kelas IX</a></li>
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="index.html#bab">Daftar Bab</a></li>
+            <li><a href="index.html#penulis">Penulis</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <strong>Bab 1</strong>
+    </div>
+
+    <section class="hero">
+        <span class="bab-label">BAB 1</span>
+        <h1>Sistem Persamaan Linear Dua Variabel</h1>
+        <p class="description">
+            Memahami konsep dasar Sistem Persamaan Linear Dua Variabel (SPLDV), bentuk umum, 
+            metode penyelesaian (grafik, substitusi, eliminasi, dan gabungan), serta penerapannya 
+            dalam permasalahan kehidupan sehari-hari.
+        </p>
+        <div class="hero-buttons">
+            <a href="index.html" class="btn-home">🏠 Beranda</a>
+            <a href="uji-formatif-1.html" class="btn-quiz">📝 Uji Formatif Bab 1</a>
+            <a href="2.html" class="btn-next">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <div class="content">
+        <!-- BAGIAN A -->
+        <div class="content-section">
+            <h2>A. Pengertian dan Konsep Dasar SPLDV</h2>
+            <p>
+                <strong>Sistem Persamaan Linear Dua Variabel (SPLDV)</strong> adalah kumpulan dua atau lebih persamaan linear 
+                yang memiliki dua variabel (peubah) dan memiliki penyelesaian yang memenuhi semua persamaan tersebut secara bersamaan. 
+                SPLDV merupakan salah satu materi penting dalam aljabar yang menjadi dasar untuk memahami konsep matematika lebih lanjut.
+            </p>
+            
+            <h3>1. Persamaan Linear Dua Variabel (PLDV)</h3>
+            <p>
+                Sebelum memahami SPLDV, kita harus memahami terlebih dahulu apa itu <strong>Persamaan Linear Dua Variabel (PLDV)</strong>. 
+                PLDV adalah persamaan linear yang memiliki tepat dua variabel, di mana setiap variabel berpangkat satu.
+            </p>
+            <div class="formula-box">
+                <h4>Bentuk Umum PLDV:</h4>
+                <div class="formula">ax + by = c</div>
+                <p style="text-align:center; font-size:0.9rem; margin-top:10px;">
+                    dengan a, b, c ∈ R dan a ≠ 0, b ≠ 0; x dan y adalah variabel
+                </p>
+            </div>
+            <p><strong>Contoh PLDV:</strong></p>
+            <ul>
+                <li>2x + 3y = 12</li>
+                <li>x − y = 5</li>
+                <li>4x + y = 10</li>
+            </ul>
+
+            <h3>2. Pengertian SPLDV</h3>
+            <p>
+                SPLDV terdiri dari dua buah PLDV yang saling berkaitan. Penyelesaian SPLDV adalah pasangan nilai (x, y) 
+                yang memenuhi <em>kedua</em> persamaan secara bersamaan.
+            </p>
+            <div class="formula-box">
+                <h4>Bentuk Umum SPLDV:</h4>
+                <div class="formula">
+                    a₁x + b₁y = c₁<br>
+                    a₂x + b₂y = c₂
+                </div>
+            </div>
+            <div class="info-box">
+                <strong>💡 Catatan Penting:</strong> Penyelesaian SPLDV berbentuk pasangan berurutan (x, y) yang disebut 
+                <em>himpunan penyelesaian</em>. Jika pasangan (x, y) disubstitusikan ke kedua persamaan, maka kedua persamaan 
+                akan bernilai benar.
+            </div>
+
+            <h3>3. Jenis-Jenis SPLDV Berdasarkan Solusi</h3>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Jenis</th>
+                        <th>Kondisi</th>
+                        <th>Banyak Solusi</th>
+                    </tr>
+                    <tr>
+                        <td><strong>SPLDV Konsisten (Unik)</strong></td>
+                        <td>Kedua garis berpotongan di satu titik</td>
+                        <td>Tepat satu penyelesaian</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SPLDV Konsisten (Banyak)</strong></td>
+                        <td>Kedua garis berimpit</td>
+                        <td>Tak hingga penyelesaian</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SPLDV Inkonsisten</strong></td>
+                        <td>Kedua garis sejajar</td>
+                        <td>Tidak ada penyelesaian</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- BAGIAN B -->
+        <div class="content-section">
+            <h2>B. Komponen dan Istilah Penting dalam SPLDV</h2>
+            <p>Untuk memahami SPLDV dengan baik, kita perlu mengenal beberapa istilah penting berikut:</p>
+            <ul>
+                <li><strong>Variabel (Peubah):</strong> Simbol (biasanya x dan y) yang mewakili suatu nilai yang belum diketahui.</li>
+                <li><strong>Koefisien:</strong> Bilangan yang mengalikan variabel. Contoh: pada 3x + 2y = 10, koefisien x adalah 3 dan koefisien y adalah 2.</li>
+                <li><strong>Konstanta:</strong> Bilangan yang tidak memuat variabel. Contoh: pada 3x + 2y = 10, konstantanya adalah 10.</li>
+                <li><strong>Suku:</strong> Bagian dari persamaan yang terdiri dari variabel beserta koefisiennya, atau konstanta.</li>
+                <li><strong>Himpunan Penyelesaian:</strong> Kumpulan nilai (x, y) yang memenuhi SPLDV, ditulis sebagai {(x, y)}.</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>📌 Contoh Identifikasi Komponen:</h4>
+                <p>Pada SPLDV berikut:</p>
+                <p style="text-align:center; font-size:1.1rem; font-weight:600; margin:10px 0;">
+                    2x + 5y = 20<br>
+                    3x − y = 7
+                </p>
+                <div class="step"><strong>Persamaan 1:</strong> Variabel: x dan y; Koefisien x = 2, Koefisien y = 5; Konstanta = 20</div>
+                <div class="step"><strong>Persamaan 2:</strong> Variabel: x dan y; Koefisien x = 3, Koefisien y = −1; Konstanta = 7</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN C -->
+        <div class="content-section">
+            <h2>C. Metode Penyelesaian SPLDV</h2>
+            <p>
+                Terdapat empat metode utama yang dapat digunakan untuk menyelesaikan SPLDV. Setiap metode memiliki kelebihan 
+                masing-masing dan dapat dipilih sesuai dengan karakteristik soal.
+            </p>
+
+            <div class="method-grid">
+                <div class="method-card">
+                    <div class="icon">📈</div>
+                    <h4>Metode Grafik</h4>
+                    <p>Menyelesaikan dengan menggambar kedua garis pada bidang koordinat</p>
+                </div>
+                <div class="method-card">
+                    <div class="icon">🔄</div>
+                    <h4>Metode Substitusi</h4>
+                    <p>Menyatakan satu variabel dalam variabel lain</p>
+                </div>
+                <div class="method-card">
+                    <div class="icon">➖</div>
+                    <h4>Metode Eliminasi</h4>
+                    <p>Menghilangkan salah satu variabel</p>
+                </div>
+                <div class="method-card">
+                    <div class="icon">⚡</div>
+                    <h4>Metode Gabungan</h4>
+                    <p>Kombinasi eliminasi dan substitusi</p>
+                </div>
+            </div>
+
+            <h3>1. Metode Grafik</h3>
+            <p>
+                Metode grafik dilakukan dengan menggambar kedua persamaan linear pada bidang koordinat Cartesius. 
+                Titik potong kedua garis merupakan penyelesaian SPLDV.
+            </p>
+            <p><strong>Langkah-langkah:</strong></p>
+            <ol>
+                <li>Tentukan titik potong masing-masing garis dengan sumbu-x (y = 0) dan sumbu-y (x = 0).</li>
+                <li>Hubungkan kedua titik tersebut untuk membentuk garis.</li>
+                <li>Tentukan titik potong kedua garis.</li>
+                <li>Titik potong tersebut merupakan penyelesaian SPLDV.</li>
+            </ol>
+
+            <div class="example-box">
+                <h4>📌 Contoh Metode Grafik:</h4>
+                <p>Tentukan penyelesaian SPLDV: x + y = 5 dan 2x − y = 1</p>
+                <div class="step"><strong>Persamaan 1:</strong> x + y = 5 → Titik (0, 5) dan (5, 0)</div>
+                <div class="step"><strong>Persamaan 2:</strong> 2x − y = 1 → Titik (0, −1) dan (½, 0)</div>
+                <div class="step">Setelah digambar, kedua garis berpotongan di titik (2, 3)</div>
+                <div class="answer">✅ Himpunan Penyelesaian: HP = {(2, 3)}</div>
+            </div>
+
+            <h3>2. Metode Substitusi</h3>
+            <p>
+                Metode substitusi dilakukan dengan menyatakan salah satu variabel dalam bentuk variabel lain, 
+                kemudian mensubstitusikannya ke persamaan yang lain.
+            </p>
+            <p><strong>Langkah-langkah:</strong></p>
+            <ol>
+                <li>Pilih salah satu persamaan, nyatakan satu variabel dalam variabel lain (misal: x = ... atau y = ...).</li>
+                <li>Substitusikan bentuk tersebut ke persamaan kedua.</li>
+                <li>Selesaikan persamaan linear satu variabel yang terbentuk.</li>
+                <li>Substitusikan nilai yang diperoleh untuk mendapatkan nilai variabel lainnya.</li>
+            </ol>
+
+            <div class="example-box">
+                <h4>📌 Contoh Metode Substitusi:</h4>
+                <p>Tentukan HP dari: x + y = 5 ... (1) dan 2x − y = 1 ... (2)</p>
+                <div class="step"><strong>Langkah 1:</strong> Dari pers. (1): x = 5 − y ... (3)</div>
+                <div class="step"><strong>Langkah 2:</strong> Substitusi (3) ke (2): 2(5 − y) − y = 1</div>
+                <div class="step"><strong>Langkah 3:</strong> 10 − 2y − y = 1 → 10 − 3y = 1 → −3y = −9 → <strong>y = 3</strong></div>
+                <div class="step"><strong>Langkah 4:</strong> Substitusi y = 3 ke (3): x = 5 − 3 = <strong>2</strong></div>
+                <div class="answer">✅ Himpunan Penyelesaian: HP = {(2, 3)}</div>
+            </div>
+
+            <h3>3. Metode Eliminasi</h3>
+            <p>
+                Metode eliminasi dilakukan dengan menghilangkan (mengeliminasi) salah satu variabel sehingga 
+                tersisa persamaan linear satu variabel.
+            </p>
+            <p><strong>Langkah-langkah:</strong></p>
+            <ol>
+                <li>Samakan koefisien salah satu variabel pada kedua persamaan (dengan mengalikan jika perlu).</li>
+                <li>Jika koefisien sama tanda → kurangkan; jika beda tanda → jumlahkan.</li>
+                <li>Selesaikan persamaan yang tersisa.</li>
+                <li>Ulangi untuk variabel lainnya, atau substitusikan nilai yang telah diperoleh.</li>
+            </ol>
+
+            <div class="example-box">
+                <h4>📌 Contoh Metode Eliminasi:</h4>
+                <p>Tentukan HP dari: x + y = 5 ... (1) dan 2x − y = 1 ... (2)</p>
+                <div class="step"><strong>Eliminasi y:</strong> Jumlahkan (1) dan (2) karena koefisien y berbeda tanda (+1 dan −1)</div>
+                <div class="step">(x + y) + (2x − y) = 5 + 1 → 3x = 6 → <strong>x = 2</strong></div>
+                <div class="step"><strong>Eliminasi x:</strong> Kalikan (1) dengan 2: 2x + 2y = 10</div>
+                <div class="step">Kurangi: (2x + 2y) − (2x − y) = 10 − 1 → 3y = 9 → <strong>y = 3</strong></div>
+                <div class="answer">✅ Himpunan Penyelesaian: HP = {(2, 3)}</div>
+            </div>
+
+            <h3>4. Metode Gabungan (Eliminasi-Substitusi)</h3>
+            <p>
+                Metode gabungan adalah kombinasi dari metode eliminasi dan substitusi. Pertama, eliminasi salah satu 
+                variabel untuk mendapatkan nilai variabel pertama, kemudian substitusikan nilai tersebut untuk mendapatkan 
+                nilai variabel kedua.
+            </p>
+
+            <div class="example-box">
+                <h4>📌 Contoh Metode Gabungan:</h4>
+                <p>Tentukan HP dari: 3x + 2y = 12 ... (1) dan x + y = 5 ... (2)</p>
+                <div class="step"><strong>Eliminasi x:</strong> Kalikan (2) dengan 3 → 3x + 3y = 15</div>
+                <div class="step">Kurangi: (3x + 3y) − (3x + 2y) = 15 − 12 → <strong>y = 3</strong></div>
+                <div class="step"><strong>Substitusi y = 3</strong> ke (2): x + 3 = 5 → <strong>x = 2</strong></div>
+                <div class="answer">✅ Himpunan Penyelesaian: HP = {(2, 3)}</div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Tips Memilih Metode:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Gunakan <strong>metode grafik</strong> untuk visualisasi dan memahami konsep.</li>
+                    <li>Gunakan <strong>metode substitusi</strong> jika salah satu persamaan sudah dalam bentuk sederhana (koefisien 1).</li>
+                    <li>Gunakan <strong>metode eliminasi</strong> jika koefisien variabel mudah disamakan.</li>
+                    <li>Gunakan <strong>metode gabungan</strong> untuk soal yang lebih kompleks.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN D -->
+        <div class="content-section">
+            <h2>D. Penerapan SPLDV dalam Kehidupan Sehari-hari</h2>
+            <p>
+                SPLDV banyak diterapkan untuk menyelesaikan masalah nyata dalam kehidupan sehari-hari. 
+                Kunci utama adalah mengubah masalah verbal (cerita) menjadi model matematika berupa SPLDV.
+            </p>
+
+            <h3>Langkah-Langkah Menyelesaikan Soal Cerita:</h3>
+            <ol>
+                <li><strong>Memahami masalah:</strong> Baca soal dengan teliti, identifikasi informasi yang diketahui dan ditanyakan.</li>
+                <li><strong>Memisalkan variabel:</strong> Tentukan variabel yang mewakili besaran dalam soal (misal: x = harga buku, y = harga pensil).</li>
+                <li><strong>Membuat model matematika:</strong> Ubah informasi dalam soal menjadi bentuk SPLDV.</li>
+                <li><strong>Menyelesaikan SPLDV:</strong> Gunakan salah satu metode untuk mendapatkan nilai variabel.</li>
+                <li><strong>Menafsirkan hasil:</strong> Kembalikan nilai variabel ke konteks soal untuk menjawab pertanyaan.</li>
+            </ol>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 1:</h4>
+                <p>
+                    Di sebuah toko, Ani membeli 3 buku dan 2 pensil dengan harga Rp21.000. Budi membeli 1 buku dan 4 pensil 
+                    dengan harga Rp13.000. Berapakah harga 2 buku dan 3 pensil?
+                </p>
+                <div class="step"><strong>Misalkan:</strong> x = harga satu buku, y = harga satu pensil</div>
+                <div class="step"><strong>Model Matematika:</strong></div>
+                <div class="step">3x + 2y = 21.000 ... (1)</div>
+                <div class="step">x + 4y = 13.000 ... (2)</div>
+                <div class="step"><strong>Eliminasi x:</strong> Kalikan (2) dengan 3 → 3x + 12y = 39.000</div>
+                <div class="step">Kurangi: (3x + 12y) − (3x + 2y) = 39.000 − 21.000 → 10y = 18.000 → <strong>y = 1.800</strong></div>
+                <div class="step"><strong>Substitusi y:</strong> x + 4(1.800) = 13.000 → x = 13.000 − 7.200 → <strong>x = 5.800</strong></div>
+                <div class="step"><strong>Jawab:</strong> Harga 2 buku + 3 pensil = 2(5.800) + 3(1.800) = 11.600 + 5.400 = Rp17.000</div>
+                <div class="answer">✅ Jadi, harga 2 buku dan 3 pensil adalah Rp17.000,00</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 2:</h4>
+                <p>
+                    Jumlah dua bilangan adalah 45 dan selisihnya adalah 9. Tentukan kedua bilangan tersebut!
+                </p>
+                <div class="step"><strong>Misalkan:</strong> bilangan pertama = x, bilangan kedua = y (x > y)</div>
+                <div class="step"><strong>Model:</strong> x + y = 45 ... (1) dan x − y = 9 ... (2)</div>
+                <div class="step"><strong>Eliminasi y:</strong> Jumlahkan (1) dan (2): 2x = 54 → <strong>x = 27</strong></div>
+                <div class="step"><strong>Substitusi:</strong> 27 + y = 45 → <strong>y = 18</strong></div>
+                <div class="answer">✅ Kedua bilangan tersebut adalah 27 dan 18</div>
+            </div>
+
+            <div class="example-box">
+                <h4>📌 Contoh Soal Cerita 3:</h4>
+                <p>
+                    Harga 2 kg mangga dan 3 kg jeruk adalah Rp60.000. Harga 1 kg mangga dan 5 kg jeruk adalah Rp58.000. 
+                    Tentukan harga 4 kg mangga dan 2 kg jeruk!
+                </p>
+                <div class="step"><strong>Misalkan:</strong> x = harga 1 kg mangga, y = harga 1 kg jeruk</div>
+                <div class="step"><strong>Model:</strong> 2x + 3y = 60.000 ... (1) dan x + 5y = 58.000 ... (2)</div>
+                <div class="step"><strong>Eliminasi x:</strong> Kalikan (2) dengan 2 → 2x + 10y = 116.000</div>
+                <div class="step">Kurangi: 7y = 56.000 → <strong>y = 8.000</strong></div>
+                <div class="step"><strong>Substitusi:</strong> x + 5(8.000) = 58.000 → x = 58.000 − 40.000 → <strong>x = 18.000</strong></div>
+                <div class="step"><strong>Jawab:</strong> 4x + 2y = 4(18.000) + 2(8.000) = 72.000 + 16.000 = Rp88.000</div>
+                <div class="answer">✅ Harga 4 kg mangga dan 2 kg jeruk adalah Rp88.000,00</div>
+            </div>
+        </div>
+
+        <!-- BAGIAN E -->
+        <div class="content-section">
+            <h2>E. Hubungan SPLDV dengan Materi Matematika Lainnya</h2>
+            <p>
+                SPLDV memiliki keterkaitan erat dengan berbagai materi matematika lainnya. Pemahaman yang baik tentang SPLDV 
+                akan memudahkan siswa dalam mempelajari konsep-konsep lanjutan.
+            </p>
+
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Materi Terkait</th>
+                        <th>Hubungan dengan SPLDV</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Persamaan Linear Satu Variabel</strong></td>
+                        <td>Dasar pembentukan SPLDV; hasil eliminasi menghasilkan PLSV</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relasi dan Fungsi</strong></td>
+                        <td>PLDV dapat dinyatakan sebagai fungsi linear f(x) = mx + c</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Garis dan Gradien</strong></td>
+                        <td>Setiap PLDV membentuk garis lurus pada bidang Cartesius</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sistem Persamaan Linear Tiga Variabel</strong></td>
+                        <td>Perluasan SPLDV ke tiga variabel (SPLTV)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pertidaksamaan Linear</strong></td>
+                        <td>Konsep serupa namun menggunakan tanda pertidaksamaan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Program Linear</strong></td>
+                        <td>SPLDV digunakan sebagai fungsi kendala dalam optimasi</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>SPLDV dalam Konteks Geometri</h3>
+            <p>
+                Setiap persamaan linear dua variabel ax + by = c dapat digambarkan sebagai garis lurus pada bidang koordinat. 
+                Hubungan antara dua garis dalam SPLDV menentukan jenis penyelesaiannya:
+            </p>
+            <ul>
+                <li><strong>Dua garis berpotongan:</strong> a₁/a₂ ≠ b₁/b₂ → memiliki satu penyelesaian</li>
+                <li><strong>Dua garis sejajar:</strong> a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → tidak memiliki penyelesaian</li>
+                <li><strong>Dua garis berimpit:</strong> a₁/a₂ = b₁/b₂ = c₁/c₂ → memiliki tak hingga penyelesaian</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ Kesalahan Umum yang Perlu Dihindari:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Lupa mengubah tanda saat memindahkan suku antar ruas.</li>
+                    <li>Kesalahan dalam menentukan koefisien saat eliminasi.</li>
+                    <li>Tidak mengecek kembali jawaban dengan mensubstitusikan ke kedua persamaan awal.</li>
+                    <li>Salah menafsirkan jawaban soal cerita (lupa menjawab sesuai pertanyaan).</li>
+                    <li>Kesalahan aritmatika dasar (perkalian, pengurangan bilangan negatif).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN F -->
+        <div class="content-section">
+            <h2>F. Latihan Beragam Tingkat Kesulitan</h2>
+            <p>
+                Untuk menguji pemahaman Anda, kerjakan latihan berikut dari tingkat dasar hingga pengayaan:
+            </p>
+
+            <h3>🟢 Tingkat Dasar</h3>
+            <ol>
+                <li>Tentukan penyelesaian SPLDV: x + y = 7 dan x − y = 3</li>
+                <li>Tentukan penyelesaian SPLDV: 2x + y = 8 dan x + y = 5</li>
+                <li>Tentukan penyelesaian SPLDV: 3x − y = 7 dan 2x + y = 8</li>
+            </ol>
+
+            <h3>🟡 Tingkat Menengah</h3>
+            <ol start="4">
+                <li>Harga 4 buku dan 3 pensil adalah Rp25.000. Harga 2 buku dan 5 pensil adalah Rp23.000. Tentukan harga 1 buku dan 1 pensil!</li>
+                <li>Umur Ayah 3 kali umur Andi. Jika selisih umur mereka 24 tahun, tentukan umur masing-masing!</li>
+                <li>Diketahui 2a + 3b = 16 dan a − 2b = 1. Tentukan nilai dari 4a + b!</li>
+            </ol>
+
+            <h3>🔴 Tingkat Pengayaan (HOTS)</h3>
+            <ol start="7">
+                <li>Jika 3x + 2y = 10 dan x + 3y = 8, tentukan nilai dari x² + y²!</li>
+                <li>Dalam sebuah ujian, jawaban benar diberi skor 4, salah −2, dan kosong 0. Dari 50 soal, Budi mendapat skor 120. Jika ia menjawab 5 soal kosong, berapa banyak soal yang dijawab benar?</li>
+                <li>Tiga tahun yang lalu, umur Ibu 4 kali umur Rina. Lima tahun yang akan datang, jumlah umur mereka 56 tahun. Tentukan umur mereka sekarang!</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>💡 Kunci Jawaban Singkat:</strong>
+                <ul style="margin-top:10px;">
+                    <li>1. HP = {(5, 2)}</li>
+                    <li>2. HP = {(3, 2)}</li>
+                    <li>3. HP = {(3, 2)}</li>
+                    <li>4. Buku = Rp4.000, Pensil = Rp3.000</li>
+                    <li>5. Ayah = 36 tahun, Andi = 12 tahun</li>
+                    <li>6. 4a + b = 14</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN G -->
+        <div class="content-section">
+            <div class="exam-points">
+                <h3>🎯 Poin Penting untuk Ujian</h3>
+                <ul>
+                    <li>Pahami perbedaan antara <strong>PLDV</strong> dan <strong>SPLDV</strong>.</li>
+                    <li>Kuasai <strong>bentuk umum SPLDV</strong>: a₁x + b₁y = c₁ dan a₂x + b₂y = c₂.</li>
+                    <li>Hafalkan <strong>empat metode penyelesaian</strong>: grafik, substitusi, eliminasi, dan gabungan.</li>
+                    <li>Pahami <strong>syarat dua garis</strong>: berpotongan, sejajar, dan berimpit.</li>
+                    <li>Mampu <strong>mengubah soal cerita menjadi model matematika</strong> berupa SPLDV.</li>
+                    <li>Selalu <strong>cek jawaban</strong> dengan mensubstitusikan ke kedua persamaan awal.</li>
+                    <li>Perhatikan <strong>satuan dan konteks</strong> saat menjawab soal cerita.</li>
+                    <li>Latihan rutin untuk meningkatkan kecepatan dan ketepatan berhitung.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN H -->
+        <div class="content-section">
+            <h2>G. Relevansi SPLDV dalam Pembelajaran Matematika</h2>
+            <p>
+                Penguasaan SPLDV sangat penting bagi siswa kelas IX karena:
+            </p>
+            <ul>
+                <li><strong>Dasar Aljabar Lanjut:</strong> SPLDV menjadi fondasi untuk mempelajari SPLTV, matriks, dan aljabar linear.</li>
+                <li><strong>Kemampuan Berpikir Logis:</strong> SPLDV melatih siswa berpikir sistematis dan logis dalam menyelesaikan masalah.</li>
+                <li><strong>Pemecahan Masalah Nyata:</strong> Banyak permasalahan ekonomi, bisnis, dan sains yang dapat dimodelkan dengan SPLDV.</li>
+                <li><strong>Persiapan Ujian:</strong> SPLDV selalu menjadi materi yang diujikan dalam UTS, UAS, maupun ujian nasional.</li>
+                <li><strong>Pengembangan Kompetensi Abad 21:</strong> Melatih kemampuan <em>critical thinking</em> dan <em>problem solving</em>.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>📚 Saran Belajar:</strong>
+                <ul style="margin-top:10px;">
+                    <li>Kerjakan latihan soal secara bertahap dari yang mudah ke yang sulit.</li>
+                    <li>Pahami konsep, jangan hanya menghafal langkah-langkah.</li>
+                    <li>Gunakan Uji Formatif Bab 1 untuk mengukur pemahaman Anda.</li>
+                    <li>Diskusikan dengan teman atau guru jika menemui kesulitan.</li>
+                    <li>Terapkan SPLDV dalam permasalahan sehari-hari untuk memperdalam pemahaman.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasi Bawah -->
+    <div class="bottom-nav">
+        <a href="index.html" class="btn-home">🏠 Kembali ke Beranda</a>
+        <a href="uji-formatif-1.html" class="btn-quiz">✍️ Uji Formatif Bab 1</a>
+        <a href="2.html" class="btn-next">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Matematika Kelas IX</h3>
+                <p>Buku ajar untuk siswa MTs/SMP kelas 9 semester I.</p>
+                <p>Sistematis, komunikatif, dan aplikatif.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <p>📧 <a href="mailto:yunihastuti630@gmail.com" style="display:inline;">yunihastuti630@gmail.com</a></p>
+                <p>🏫 MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>Yuni Hastuti, S.Pd</strong> — MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+</body>
+</html>
